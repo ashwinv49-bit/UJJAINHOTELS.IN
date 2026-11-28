@@ -155,7 +155,12 @@ Each area also has a **sub-ID** ready (e.g. `area-near-ram-ghat`). Cuelinks allo
 - Our visitors come **from Google**, and among them OYO, Booking.com and Agoda are strong.
 
 **Affiliate availability:**
-- **Airbnb:** public programme **ended in 2021**; Airbnb's help page says "select partners only". **Skip.**
+- **Airbnb (corrected 28 Nov):** Airbnb's own publisher programme is closed ("not taking applications"), but Indian networks still list it.
+  - **EarnKaro:** up to ₹220 per booking, 30-day cookie, no area links, app bookings not tracked.
+  - **INRDeals:** up to ₹220, "pre-approved", area links unclear.
+  - **Cuelinks:** paused.
+  - Airbnb has no Ujjain area pages, so we use **one city-level "All Ujjain stays" link** (https://www.airbnb.co.in/ujjain-india/stays), mostly homestays.
+  - The partner is added to the site, **switched off** until your tracked link arrives.
 - **OYO:** EarnKaro reports **10% per booking**, status unconfirmed (Cuelinks OYO paused).
 - **Treebo:** not researched.
 
@@ -163,8 +168,8 @@ Each area also has a **sub-ID** ready (e.g. `area-near-ram-ghat`). Cuelinks allo
 1. Goibibo (EarnKaro, now)
 2. MakeMyTrip (INRDeals)
 3. OYO (EarnKaro, if active and "Make Link" accepts an OYO Ujjain page)
-4. Booking.com (CJ) + Agoda, once the site has real content
-5. No Airbnb
+4. Airbnb (EarnKaro/INRDeals, one city-level link for homestays)
+5. Booking.com (CJ) + Agoda, once the site has real content
 
 **⚠️ App test:** EarnKaro tracks Goibibo on **web/mobile web only**. Tap the Ram Ghat profit link on your phone and note whether it opens the browser or the Goibibo app. An app booking might not be paid; check EarnKaro reports after a test.
 

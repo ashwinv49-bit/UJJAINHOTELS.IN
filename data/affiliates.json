@@ -6,6 +6,7 @@
     "goibibo": { "name": "Goibibo", "enabled": false, "hosts": ["www.goibibo.com", "goibibo.com"] },
     "bookingcom": { "name": "Booking.com", "enabled": false, "hosts": ["www.booking.com", "booking.com"] },
     "oyo": { "name": "OYO", "enabled": false, "hosts": ["www.oyorooms.com", "oyorooms.com"] },
-    "expedia": { "name": "Expedia", "enabled": false, "hosts": ["www.expedia.co.in", "www.expedia.com"] }
+    "expedia": { "name": "Expedia", "enabled": false, "hosts": ["www.expedia.co.in", "www.expedia.com"] },
+    "airbnb": { "name": "Airbnb", "enabled": false, "hosts": ["www.airbnb.co.in", "www.airbnb.com"] }
   }
 }

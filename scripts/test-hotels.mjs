@@ -271,6 +271,19 @@ await test('partner block: labelled sponsored button, disclosure, no price, no "
   assert.ok(html.includes('Near Ram Ghat'));
   assert.ok(!/book now/i.test(html) && !html.includes('₹'));
 });
+await test('Airbnb (city-level partner) shows on an area page as "All Ujjain stays" once tracked and enabled', () => {
+  const r = structuredClone(research);
+  r.cityFallback.airbnb = { url: 'https://www.airbnb.co.in/ujjain-india/stays', trackedUrl: TRACK + 'airbnb-city' };
+  const links = PL.partnerLinksFor('near-ram-ghat', plData(partnersOn('airbnb'), r));
+  assert.deepEqual(links.map((l) => [l.partner, l.scope]), [['airbnb', 'city']]);
+  const html = partnerBlock(links, { searchLabel: 'Near Ram Ghat' });
+  assert.ok(html.includes('Check prices on Airbnb') && html.includes('Partner link') && html.includes('All Ujjain stays'));
+  assert.deepEqual(PL.partnerLinksFor('near-ram-ghat', plData(partnersOn(), r)), [], 'Airbnb off → no button');
+});
+await test('real data: Airbnb is listed but switched off', () => {
+  assert.equal(realAffiliates.partners.airbnb?.enabled, false);
+  assert.equal(realResearch.cityFallback.airbnb?.url, 'https://www.airbnb.co.in/ujjain-india/stays');
+});
 await test('partner block with no links says "coming soon" and has no external links', () => {
   const html = partnerBlock([], { kind: 'area' });
   assert.ok(html.includes('Booking partner links are coming soon'));

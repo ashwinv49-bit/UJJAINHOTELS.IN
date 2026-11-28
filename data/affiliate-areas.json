@@ -62,13 +62,15 @@
     "cleartrip": { "yes": ["EarnKaro (up to 4.5% hotels)"], "note": "Cleartrip Ujjain area pages not researched yet" },
     "easemytrip": { "yes": ["EarnKaro (3.4%)"], "note": "EaseMyTrip has a Dewas Road page (seen in search)" },
     "tripcom": { "yes": ["Trip.com direct programme 'Custom Link' (any Trip.com page; 30-day cookie)"] },
-    "expedia": { "yes": ["Expedia Travel Creator (any page incl. Hotels.com; 7-day cookie)"] }
+    "expedia": { "yes": ["Expedia Travel Creator (any page incl. Hotels.com; 7-day cookie)"] },
+    "airbnb": { "yes": [], "no": ["EarnKaro (deep link N/A; up to ₹220/booking; 30-day cookie; app bookings not tracked)", "Cuelinks (paused by Airbnb)"], "unclear": ["INRDeals (up to ₹220/booking, pre-approved; deep-link wording contradictory)"], "note": "Airbnb's own publisher programme is not taking applications (Help Centre); routes now: Airbnb Creators (social media, via Impact) and Airbnb Demand Program (bloggers). Use as a city-level 'All Ujjain stays' link." }
   },
   "cityFallback": {
     "bookingcom": { "url": "https://www.booking.com/city/in/ujjain.html", "title": "10 Best Ujjain Hotels, India", "evidence": "opened", "trackedUrl": "" },
     "agoda": { "url": "https://www.agoda.com/en-in/city/ujjain-in.html", "title": "Top Hotels in Ujjain", "evidence": "search + exists", "trackedUrl": "" },
     "goibibo": { "url": "https://www.goibibo.com/hotels/hotels-in-ujjain-ct/", "title": "Hotels in Ujjain", "evidence": "search + openseo", "trackedUrl": "" },
-    "makemytrip": { "url": "https://www.makemytrip.com/hotels/ujjain-hotels.html", "title": "Hotels in Ujjain", "evidence": "openseo (Google #1 for 'makemytrip hotels in ujjain')", "trackedUrl": "" }
+    "makemytrip": { "url": "https://www.makemytrip.com/hotels/ujjain-hotels.html", "title": "Hotels in Ujjain", "evidence": "openseo (Google #1 for 'makemytrip hotels in ujjain')", "trackedUrl": "" },
+    "airbnb": { "url": "https://www.airbnb.co.in/ujjain-india/stays", "title": "Ujjain, India Holiday Rentals", "evidence": "search (28 Nov 2026; Airbnb has no Ujjain area pages, only this city page and individual homestays)", "trackedUrl": "" }
   },
   "areas": {
     "near-mahakal-temple": {

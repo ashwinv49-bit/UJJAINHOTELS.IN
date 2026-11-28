@@ -31,7 +31,7 @@ export function partnerBlock(links, c = {}) {
     .map(
       (l) => `<li class="partner-item">
       <a class="btn btn--ghost btn--block" href="${esc(l.url)}" rel="sponsored nofollow noopener" target="_blank" data-partner="${esc(l.partner)}">Check prices on ${esc(l.name)} ${icon('external')}<span class="partner-label">Partner link</span></a>
-      <span class="partner-item__scope">${l.scope === 'area' && scopeLabel ? esc(scopeLabel) : 'All Ujjain hotels'}</span>
+      <span class="partner-item__scope">${l.scope === 'area' && scopeLabel ? esc(scopeLabel) : 'All Ujjain stays'}</span>
     </li>`
     )
     .join('');
