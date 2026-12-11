@@ -30,6 +30,7 @@ export default function hotelDirectory({ page, data }) {
   const partners = `<section class="section partner-section">
   <div class="container container--narrow">
     ${partnerBlock(c.partnerLinks ?? [], c)}
+    <p class="guide-link"><a class="link-arrow" href="/guides/where-to-stay-in-ujjain/">Not sure which area? Read our where-to-stay guide ${icon('arrow-right')}</a></p>
   </div>
 </section>`;
 

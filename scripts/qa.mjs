@@ -37,6 +37,15 @@ const htmlFiles = files.filter((f) => f.endsWith('.html'));
 const idsByPage = new Map();
 const pendingAnchors = [];
 const external = new Set();
+// Travel guides may only link out to official sources or to labelled partner (sponsored) links.
+const OFFICIAL_SOURCES = new Set([
+  'shrimahakaleshwar.com',
+  'www.shrimahakaleshwar.com',
+  'www.shrimahakaleshwar.mp.gov.in',
+  'shrimahakaleshwar.mp.gov.in',
+  'www.mptourism.com',
+  'ujjain.nic.in',
+]);
 
 for (const file of htmlFiles) {
   const rel = '/' + path.relative(DIST, file).replace(/\\/g, '/');
@@ -119,6 +128,19 @@ for (const file of htmlFiles) {
   // Every link that opens a new tab must carry rel="…noopener…" (attribute order doesn't matter)
   for (const m of html.matchAll(/<a\b[^>]*\btarget="_blank"[^>]*>/g)) {
     if (!/\brel="[^"]*\bnoopener\b[^"]*"/.test(m[0])) err(`target=_blank without rel=noopener: ${m[0].slice(0, 90)}`);
+  }
+
+  // Published travel guides (not "coming soon" stubs): no sample/placeholder text, and every
+  // external link is an official source or a labelled, sponsored partner link.
+  if (rel.startsWith('/guides/') && rel !== '/guides/index.html' && !html.includes('This page is being prepared')) {
+    const visible = html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '');
+    if (/PLACEHOLDER|data-sample|\bSample\b/.test(visible)) err('guide contains sample/placeholder text');
+    for (const a of html.matchAll(/<a\b[^>]*\bhref="(https?:\/\/[^"]+)"[^>]*>/g)) {
+      const host = new URL(a[1].replace(/&amp;/g, '&')).hostname;
+      const own = ORIGIN && a[1].startsWith(ORIGIN);
+      const sponsored = /\brel="[^"]*\bsponsored\b[^"]*"/.test(a[0]);
+      if (!own && !OFFICIAL_SOURCES.has(host) && !sponsored) err(`guide links to a non-official, non-partner site: ${a[1]}`);
+    }
   }
 }
 

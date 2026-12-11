@@ -23,7 +23,10 @@ const VIEWPORTS = [
   { name: 'tablet', width: 768, height: 1024 },
   { name: 'desktop', width: 1440, height: 900 },
 ];
-const PAGES = ['/', '/hotels/', '/hotels/near-mahakal-temple/', '/hotels/nanakheda/', '/affiliate-disclosure/', '/photo-credits/', '/404.html'];
+const PAGES = [
+  '/', '/hotels/', '/hotels/near-mahakal-temple/', '/hotels/nanakheda/', '/affiliate-disclosure/', '/photo-credits/', '/404.html',
+  '/list-your-hotel/', '/guides/', '/guides/where-to-stay-in-ujjain/', '/guides/mahakal-darshan-bhasma-aarti/',
+];
 // Placeholder profile exists only in local design builds; checked when present.
 const OPTIONAL_PAGES = ['/hotels/placeholder-hotel-a/'];
 
