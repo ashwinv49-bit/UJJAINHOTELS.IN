@@ -1,5 +1,7 @@
 # Guide fact-check list (11 Dec 2026)
 
+**Status: approved by the owner on 11 Dec 2026** ("Yes approve"), all lines as written. Re-check the Bhasma Aarti booking rules (lines 3–8) against the official website periodically; they change.
+
 Please check each line and tell me ✅ correct, ❌ wrong (with the right version), or "remove".
 
 **How these were checked:** the official websites were **not opened directly** (network access was declined). Each fact comes from the official page's own text as shown in web search, limited to the official domain. Some of those pages are old, so please confirm.
