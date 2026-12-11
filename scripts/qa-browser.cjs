@@ -23,7 +23,10 @@ const VIEWPORTS = [
   { name: 'tablet', width: 768, height: 1024 },
   { name: 'desktop', width: 1440, height: 900 },
 ];
-const PAGES = ['/', '/hotels/', '/hotels/near-mahakal-temple/', '/hotels/nanakheda/', '/affiliate-disclosure/', '/photo-credits/', '/404.html'];
+const PAGES = [
+  '/', '/hotels/', '/hotels/near-mahakal-temple/', '/hotels/nanakheda/', '/affiliate-disclosure/', '/photo-credits/', '/404.html',
+  '/list-your-hotel/', '/guides/', '/guides/where-to-stay-in-ujjain/', '/guides/mahakal-darshan-bhasma-aarti/',
+];
 // Placeholder profile exists only in local design builds; checked when present.
 const OPTIONAL_PAGES = ['/hotels/placeholder-hotel-a/'];
 
@@ -168,9 +171,11 @@ const pass = (m) => console.log(`  ✓ ${m}`);
       if (!(await page.locator('.placeholder-banner').isVisible())) fail('placeholder banner missing on placeholder profile');
       else pass('placeholder profile shows the PLACEHOLDER banner');
     } else {
-      // Live/preview mode: no verified hotels yet
-      if (!(await page.locator('text=No verified hotels here yet').count())) fail('/hotels/ empty state missing');
-      else pass('/hotels/ shows the empty state (no verified hotels yet)');
+      // Live/preview mode (affiliate-only phase): partner block, "coming soon" until links are tracked
+      if (!(await page.locator('[data-partner-soon], [data-partner-block]').count())) fail('/hotels/ partner block missing');
+      else pass('/hotels/ shows the booking-partner block');
+      if ((await page.locator('[data-partner-soon]').count()) && (await page.locator('a[rel~="sponsored"]').count()))
+        fail('partner buttons shown while the block says "coming soon"');
       if ((await page.locator('[data-placeholder]').count()) > 0) fail('placeholder content on a live-mode build');
       else pass('no placeholder content in live mode');
     }
