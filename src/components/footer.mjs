@@ -10,6 +10,7 @@ export default function footer({ site, data, year }) {
     { label: 'About us', url: '/about/' },
     { label: 'Contact', url: '/contact/' },
     { label: 'Travel guides', url: '/guides/' },
+    { label: 'Puja in Ujjain', url: '/puja/' },
     { label: 'For hotel owners', url: '/list-your-hotel/' },
   ];
   const legal = [

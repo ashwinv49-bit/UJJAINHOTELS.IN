@@ -303,6 +303,27 @@ await test('owner CTA with a number: WhatsApp link with prefilled owner message'
   assert.ok(html.includes('Register on WhatsApp') && html.includes('href="/list-your-hotel/"'));
 });
 
+console.log('\nUnit tests — puja WhatsApp enquiries');
+const enquiryMod = await import(pathToFileURL(path.join(ROOT, 'src/components/enquiry-cta.mjs')).href);
+await test('enquiry CTA without a WhatsApp number: "open soon", no link', () => {
+  const html = enquiryMod.default({ site }, { topic: 'kaal-sarp' });
+  assert.ok(html.includes('WhatsApp enquiries open soon'));
+  assert.ok(!html.includes('wa.me') && !html.includes('href="/contact/"'));
+});
+await test('enquiry CTA with a number: wa.me link with the puja-specific prefilled message', () => {
+  const s = { ...site, contact: { whatsapp: '919000000000' } };
+  const ks = enquiryMod.default({ site: s }, { topic: 'kaal-sarp', more: '/puja/' });
+  assert.ok(ks.includes('https://wa.me/919000000000?text=') && ks.includes(encodeURIComponent('Kaal Sarp Dosh puja')));
+  assert.ok(ks.includes('rel="noopener" target="_blank"') && ks.includes('href="/puja/"'));
+  const md = enquiryMod.default({ site: s }, { topic: 'mangal-dosh' });
+  assert.ok(md.includes(encodeURIComponent('Mangal Dosh puja')));
+});
+await test('enquiry messages never ask for birth details or promise results', () => {
+  for (const m of Object.values(enquiryMod.ENQUIRY_MESSAGES)) {
+    assert.ok(!/birth|date of birth|kundli|guarantee|100%/i.test(m), m);
+  }
+});
+
 // ---------------------------------------------------------------- integration
 if (!process.argv.includes('--unit')) {
   console.log('\nIntegration tests — real builds in a throwaway copy');

@@ -111,5 +111,15 @@ Connected (checked 23 Nov 2026). It shows 0 searches so far, as expected while t
   1. Send your WhatsApp business number (it will be public on the site).
   2. Send tracked area links (EarnKaro → Goibibo; INRDeals → MakeMyTrip). Partner buttons switch on only with your tracked links.
 
+### 23. Puja WhatsApp enquiries: ✅ decided by you (11 Dec 2026)
+- **Why:** Ujjain's equivalent of the Nalkheda havan. India searches per month (OpenSEO, English, directional): "kaal sarp dosh puja ujjain" 2,400; "mangal dosh puja ujjain" 1,000.
+- **Where:** on hotelsujjain.in (`/puja/`), because puja visitors also need hotels.
+- **How:**
+  - enquiries go to your WhatsApp; you connect verified local pandits,
+  - we say clearly that we're independent, not the temple,
+  - we may receive a fee from the pandit,
+  - we never promise results or show prices.
+- **Your to-dos:** WhatsApp number; find 2–3 pandits and agree prices and your fee (see `docs/PUJA-LEADS.md`); share Nalkheda numbers for an earnings comparison.
+
 ### 22. Digital PDF products: decision pending
 Research summary is in the plan of 25 Nov (also `docs/AFFILIATE-LINKS.md` §6). **Recommended first product:** a "Mahakal darshan & Bhasma Aarti planner" built only from official sources and checked by you, sold through a hosted checkout (Topmate or Instamojo; we never process payments ourselves). **You decide:** product, platform and price. Then I prepare a separate plan.
