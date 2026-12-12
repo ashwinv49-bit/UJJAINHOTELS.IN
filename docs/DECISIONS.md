@@ -74,6 +74,10 @@ Previously: the homepage said every listing *will show where its details came fr
 
 ### 14. Legal pages
 Privacy policy (DPDP Act 2023), terms of use and the final affiliate disclosure. Need: legal owner or entity name and address. **Recommended:** have a lawyer review them before launch.
+- ✅ **12 Dec 2026:** About, Contact, Privacy policy and Terms written from your answers: name shown as "HotelsUjjain.in" only, run by an individual, Ujjain MP, courts at Ujjain.
+- **Still needed before launch:**
+  1. a **contact email**: privacy law expects a working contact; the pages say "being set up" and switch automatically once `data/site.json → contact.email` is set;
+  2. a **lawyer review**.
 
 ### 15. Logo
 The temple-spire mark is original working artwork. Keep it, refine it, or supply a professionally designed logo.
