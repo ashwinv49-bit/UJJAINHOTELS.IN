@@ -1,5 +1,7 @@
 # Puja pages fact-check list (12 Dec 2026)
 
+**Status:** published on the owner's "go" (12 Dec 2026). The line-by-line check below is **still pending**; the owner will do it later. The WhatsApp number and pandits are also to come later, so the enquiry buttons say "opens soon" until the number is added.
+
 Please mark each line ✅ correct, ❌ wrong (with the right version), or "remove". As with the guides, the official websites were **not opened directly** (network access declined). The facts come from the official pages' text as shown in web search.
 
 | # | Line on the page | Source |
