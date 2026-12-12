@@ -3,6 +3,7 @@
  * Only facts we can stand behind: headline, description, dates, and
  * HotelsUjjain.in as author/publisher. No ratings, reviews or prices.
  * Props: headline="…" published="YYYY-MM-DD" modified="YYYY-MM-DD" crumb="…"
+ *        section="Travel guides" section-path="/guides/" (parent breadcrumb; defaults shown)
  */
 export default function guideSchema({ site, page }, props = {}) {
   const base = site.url.replace(/\/$/, '');
@@ -25,7 +26,7 @@ export default function guideSchema({ site, page }, props = {}) {
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: `${base}/` },
-      { '@type': 'ListItem', position: 2, name: 'Travel guides', item: `${base}/guides/` },
+      { '@type': 'ListItem', position: 2, name: props.section || 'Travel guides', item: `${base}${props.sectionPath || '/guides/'}` },
       { '@type': 'ListItem', position: 3, name: props.crumb || props.headline || page.title, item: url },
     ],
   };

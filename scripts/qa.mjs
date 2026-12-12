@@ -130,11 +130,24 @@ for (const file of htmlFiles) {
     if (!/\brel="[^"]*\bnoopener\b[^"]*"/.test(m[0])) err(`target=_blank without rel=noopener: ${m[0].slice(0, 90)}`);
   }
 
-  // Published travel guides (not "coming soon" stubs): no sample/placeholder text, and every
-  // external link is an official source or a labelled, sponsored partner link.
-  if (rel.startsWith('/guides/') && rel !== '/guides/index.html' && !html.includes('This page is being prepared')) {
+  const isGuide = rel.startsWith('/guides/') && rel !== '/guides/index.html';
+  const isPuja = rel.startsWith('/puja/');
+  const visibleText = (h) => h.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' ');
+
+  // Puja enquiry pages (owner's decision, 11 Dec 2026): never promise a result, never claim to be the temple.
+  if (isPuja) {
+    const text = visibleText(html);
+    const claim = text.match(/\b(guarantee[ds]?|guaranteed|assured (?:result|success)|100\s?%|cures?d?|permanent(?:ly)? (?:remov|solution)|money[- ]back|official (?:temple )?pandit)\b/i);
+    if (claim) err(`puja page makes a forbidden claim: "${claim[0]}"`);
+    if (!/An independent service\./.test(text)) err('puja page is missing the "independent service" notice');
+    if (/wa\.me\/(?:\?|$)|href="\/contact\/"[^>]*>[^<]*WhatsApp/i.test(html)) err('puja page has a WhatsApp link without a number');
+  }
+
+  // Published travel guides and puja pages (not "coming soon" stubs): no sample/placeholder text,
+  // and every external link is an official source or a labelled, sponsored partner link.
+  if ((isGuide || isPuja) && !html.includes('This page is being prepared')) {
     const visible = html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '');
-    if (/PLACEHOLDER|data-sample|\bSample\b/.test(visible)) err('guide contains sample/placeholder text');
+    if (/PLACEHOLDER|data-sample|\bSample\b/.test(visible)) err('guide/puja page contains sample/placeholder text');
     for (const a of html.matchAll(/<a\b[^>]*\bhref="(https?:\/\/[^"]+)"[^>]*>/g)) {
       const host = new URL(a[1].replace(/&amp;/g, '&')).hostname;
       const own = ORIGIN && a[1].startsWith(ORIGIN);

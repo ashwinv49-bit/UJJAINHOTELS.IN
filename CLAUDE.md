@@ -10,6 +10,7 @@ Read this before doing any work in this repository. These are the owner's standi
   - Visitors choose an area here, then go to booking partners through labelled partner links (`data/affiliate-areas.json` → `trackedUrl`, shown by `scripts/lib/partner-links.mjs` only when tracked and the partner is enabled).
   - Hotel owners can **register interest on WhatsApp** (`/list-your-hotel/`); listings open later.
   - **Digital PDF guides** are planned (third-party checkout only; product and platform not yet chosen).
+  - **Puja WhatsApp enquiries** (owner's decision, 11 Dec 2026): `/puja/` pages (Kaal Sarp Dosh, Mangal Dosh). Enquiries go to the owner's WhatsApp, and the owner connects verified independent pandits. Always say we are **independent, not the temple**; disclose that we may receive a fee from the pandit; **never promise results**, show prices or name pandits until verified (`scripts/qa.mjs` enforces the notice and banned claims). Guide for the owner: `docs/PUJA-LEADS.md`.
   - **Paused** until the owner restarts them: hotel listings, paid placements, traveller WhatsApp enquiries, advertising. The hotel-listing code stays in place, dormant (it shows nothing without verified records).
 - Platform: custom HTML, CSS and JavaScript with a small zero-dependency build (`scripts/build.mjs`). No frameworks without the owner's approval.
 
