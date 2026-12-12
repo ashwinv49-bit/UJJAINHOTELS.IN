@@ -27,6 +27,7 @@ const PAGES = [
   '/', '/hotels/', '/hotels/near-mahakal-temple/', '/hotels/nanakheda/', '/affiliate-disclosure/', '/photo-credits/', '/404.html',
   '/list-your-hotel/', '/guides/', '/guides/where-to-stay-in-ujjain/', '/guides/mahakal-darshan-bhasma-aarti/',
   '/puja/', '/puja/kaal-sarp-dosh-puja-ujjain/', '/puja/mangal-dosh-bhat-puja-ujjain/',
+  '/about/', '/contact/', '/privacy-policy/', '/terms/',
 ];
 // Placeholder profile exists only in local design builds; checked when present.
 const OPTIONAL_PAGES = ['/hotels/placeholder-hotel-a/'];
