@@ -31,6 +31,7 @@ export default function hotelDirectory({ page, data }) {
   <div class="container container--narrow">
     ${partnerBlock(c.partnerLinks ?? [], c)}
     <p class="guide-link"><a class="link-arrow" href="/guides/where-to-stay-in-ujjain/">Not sure which area? Read our where-to-stay guide ${icon('arrow-right')}</a></p>
+    <p class="guide-link guide-link--puja"><a class="link-arrow" href="/puja/">Coming for a puja? Ask a local pandit ${icon('arrow-right')}</a></p>
   </div>
 </section>`;
 

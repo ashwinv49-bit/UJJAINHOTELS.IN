@@ -324,6 +324,18 @@ await test('enquiry messages never ask for birth details or promise results', ()
   }
 });
 
+console.log('\nUnit tests — puja pages send visitors to hotels');
+const stayBlock = (await import(pathToFileURL(path.join(ROOT, 'src/components/stay-block.mjs')).href)).default;
+await test('stay block: hotel page links always; no partner button without a tracked link', () => {
+  const html = stayBlock({ data: { affiliateAreas: realResearch, affiliates: realAffiliates } });
+  assert.ok(html.includes('href="/guides/where-to-stay-in-ujjain/"') && html.includes('href="/hotels/near-mahakal-temple/"'));
+  assert.ok(!html.includes('rel="sponsored') && !html.includes('coming soon'));
+});
+await test('stay block: shows city-level partner buttons once a partner is tracked and enabled', () => {
+  const html = stayBlock({ data: plData(partnersOn('agoda')) });
+  assert.ok(html.includes('Check prices on Agoda') && html.includes('rel="sponsored nofollow noopener"'));
+});
+
 // ---------------------------------------------------------------- integration
 if (!process.argv.includes('--unit')) {
   console.log('\nIntegration tests — real builds in a throwaway copy');
