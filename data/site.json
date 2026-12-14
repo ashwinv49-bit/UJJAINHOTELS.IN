@@ -6,13 +6,13 @@
   "url": "https://hotelsujjain.in",
   "lang": "en-IN",
   "locale": "en_IN",
-  "indexing": false,
+  "indexing": true,
   "prototype": true,
   "themeColor": "#172E35",
   "defaultOgImage": "/assets/images/og/og-default.jpg",
   "contact": {
     "whatsapp": "",
-    "email": "",
+    "email": "ashwinv49@gmail.com",
     "enquiryMessage": "Namaste! I found HotelsUjjain.in and would like help finding a stay in Ujjain."
   },
   "hosting": {
