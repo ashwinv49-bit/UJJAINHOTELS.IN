@@ -79,6 +79,43 @@ Please reply with the line numbers that are wrong (and the right version), or "a
 
 **Advice (please confirm):** day trip from Ujjain is a long day; staying a night in each is more relaxed; Indore as a base.
 
+## E. Added after the content-gap check (15 Dec 2026)
+Topics other Ujjain websites cover, written in our own words from official sources only. Full notes: `docs/CONTENT-GAPS.md`.
+
+**Simhastha 2028 page**
+| # | Fact | Source |
+|---|---|---|
+| 44 | The 2016 Simhastha ran from **22 April to 21 May 2016** | pib.gov.in (Ministry of Culture festival, 2016) |
+| 45 | 2016: **3 Shahi Snans** and **7 other main bathing days**; **about 6 crore** people attended; **more than 13 akharas** bathed together | pib.gov.in (2016 feature) |
+| 46 | Ujjain's official Simhastha 2016 website named **Ram Ghat** as the place of the Shahi bath | ujjain.nic.in/simhastha (2016 site) |
+| 47 | The Mahakaleshwar temple lists its own pilgrim lodging, **Bhakt Niwas**, on its official website | shrimahakaleshwar.mp.gov.in |
+| 48 | For 2016, **Indian Railways made special arrangements** for pilgrims to Ujjain | pib.gov.in (2016) |
+
+**Advice (please confirm):**
+| # | Line |
+|---|---|
+| 49 | Types of stay: hotels, dharamshalas and ashrams (confirm directly), temple-run Bhakt Niwas; tent cities and homestays "mentioned in news reports", details only when official |
+| 50 | Crowd tips: meeting point; ID and hotel details on paper; power bank; comfortable footwear; water and shade; elderly and children on other days; follow police and volunteers |
+
+**Places to visit**
+| # | Fact | Source |
+|---|---|---|
+| 51 | **Chaubis Khamba**: named for its **24 pillars**, near Mahakaleshwar on the way to **Patni Bazaar**, **9th or 10th century** | ujjain.nic.in |
+| 52 | **Siddhavat**: sacred banyan on the Shipra, **about 5 km** from the city; by tradition planted by **Goddess Parvati**; belief that rites like **Kaal Sarp shanti** bring special benefit here | ujjain.nic.in |
+| 53 | MP Tourism suggests **October to March** for the Ram Ghat evening aarti | mptourism.com |
+| 54 | **Shree Mahakaleshwar Savari** on **Mondays in Shravan**, with a final royal ride | ujjain.nic.in |
+| 55 | **Panch Kroshi Yatra** is listed in **May** | ujjain.nic.in |
+| 56 | Shravan is **usually July–August**; festival days are the busiest (general knowledge, please confirm) | — |
+
+**Ujjain and Omkareshwar**
+| # | Fact | Source |
+|---|---|---|
+| 57 | **Omkar Parvat parikrama**: about **7 km**, about **2 to 2½ hours** | shriomkareshwar.org |
+| 58 | **Ekatma Dham**: 108-foot **"Statue of Oneness"** of Adi Shankaracharya, unveiled **September 2023** | mptourism.com |
+| 59 | MP Tourism itinerary combines **Indore, Ujjain, Omkareshwar, Mandu and Maheshwar** | mptourism.com |
+
+**How to reach:** only a new link to "When to visit". No new facts.
+
 ## Site changes in the same preview
 - **Menu:** "Simhastha 2028" added. On screens narrower than 1,160 px the menu now opens from the Menu button, so the labels never squeeze onto two lines.
 - **Homepage:** a new "Coming to Ujjain for Simhastha 2028?" band before the travel guides.
