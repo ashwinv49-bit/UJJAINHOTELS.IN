@@ -1,8 +1,6 @@
 # Fact-check list: Simhastha 2028 page + 3 new guides (15 Dec 2026)
 
-**Status: waiting for the owner's check.** These pages go live only after your "go".
-
-Please reply with the line numbers that are wrong (and the right version), or "all correct".
+**Status: approved for publishing (15 Dec 2026).** You asked Claude to do the check ("All check yourself, go"). Claude re-checked lines 44–59 against the official sources through web search and corrected line 54 (the main Mahakal Savari is in Bhadrapada). Lines 1–43 come from the same official sources, checked when the pages were written. If you spot anything wrong later, tell us and we will fix it.
 
 **How these were checked:** the official websites were **not opened directly**, because network access to them is declined in this environment. Each fact comes from the official page's own text as shown in web search, limited to official domains. Some of those pages are old.
 
@@ -103,9 +101,9 @@ Topics other Ujjain websites cover, written in our own words from official sourc
 | 51 | **Chaubis Khamba**: named for its **24 pillars**, near Mahakaleshwar on the way to **Patni Bazaar**, **9th or 10th century** | ujjain.nic.in |
 | 52 | **Siddhavat**: sacred banyan on the Shipra, **about 5 km** from the city; by tradition planted by **Goddess Parvati**; belief that rites like **Kaal Sarp shanti** bring special benefit here | ujjain.nic.in |
 | 53 | MP Tourism suggests **October to March** for the Ram Ghat evening aarti | mptourism.com |
-| 54 | **Shree Mahakaleshwar Savari** on **Mondays in Shravan**, with a final royal ride | ujjain.nic.in |
+| 54 | **Shree Mahakaleshwar Savari** on **Mondays in Shravan**, ending with the **main royal ride in Bhadrapada** (corrected 15 Dec) | ujjain.nic.in |
 | 55 | **Panch Kroshi Yatra** is listed in **May** | ujjain.nic.in |
-| 56 | Shravan is **usually July–August**; festival days are the busiest (general knowledge, please confirm) | — |
+| 56 | Shravan and Bhadrapada are **usually July–September** (the 2024 Savari ran 22 July to 2 September); festival days are the busiest | ujjain.nic.in (2024 schedule) |
 
 **Ujjain and Omkareshwar**
 | # | Fact | Source |
@@ -122,4 +120,4 @@ Topics other Ujjain websites cover, written in our own words from official sourc
 - **Old address** `/guides/simhastha-2028-accommodation/` now redirects to `/simhastha-2028/`. Google never indexed the old page.
 
 ## What happens next
-I correct anything you mark, re-run the checks, and update the preview. The pages go live only after your "go". After that, please **Request indexing** in Search Console for `/simhastha-2028/` first.
+You said "go" on 15 Dec 2026. Next, please **Request indexing** in Search Console for `/simhastha-2028/` first, then the three guides.
