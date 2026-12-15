@@ -1,3 +1,5 @@
 # Netlify redirects (processed before netlify.toml rules).
 # "Luxury Hotels" was renamed "Premium Hotels" (Task 02).
 /hotels/luxury/   /hotels/premium/   301
+# The Simhastha "coming soon" guide became a dedicated page (Dec 2026).
+/guides/simhastha-2028-accommodation/   /simhastha-2028/   301

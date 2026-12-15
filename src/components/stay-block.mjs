@@ -18,14 +18,15 @@ const STAY_LINKS = [
   ['/hotels/family/', 'Family hotels'],
 ];
 
-export default function stayBlock({ data }) {
+// Props (optional): heading="…" intro="…" — guides reuse the block with their own wording.
+export default function stayBlock({ data }, props = {}) {
   const links = partnerLinksFor('all', data);
   const list = STAY_LINKS.map(
     ([href, label]) => `<li><a class="link-arrow" href="${esc(href)}">${esc(label)} ${icon('arrow-right')}</a></li>`
   ).join('');
   return `<section class="stay-block" aria-labelledby="stay">
-  <h2 id="stay">Staying in Ujjain for your puja?</h2>
-  <p>Choose the area that suits your plans, then check hotels on trusted booking sites.</p>
+  <h2 id="stay">${esc(props.heading || 'Staying in Ujjain for your puja?')}</h2>
+  <p>${esc(props.intro || 'Choose the area that suits your plans, then check hotels on trusted booking sites.')}</p>
   <ul class="stay-block__links" role="list">${list}</ul>
   ${links.length ? partnerBlock(links, { kind: 'all' }) : ''}
 </section>`;

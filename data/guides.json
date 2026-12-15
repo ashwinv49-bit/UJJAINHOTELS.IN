@@ -1,5 +1,16 @@
 [
   {
+    "slug": "simhastha-2028",
+    "label": "Simhastha 2028",
+    "title": "Simhastha 2028 in Ujjain: plan your stay",
+    "summary": "What Simhastha is, what is officially known so far, and how to plan your stay well ahead.",
+    "pageTitle": "Simhastha 2028 Ujjain: Dates, Updates and Where to Stay",
+    "description": "Planning to visit Ujjain for Simhastha 2028? What is officially known so far, how to plan your stay early, and where to stay. Facts from official sources.",
+    "status": "published",
+    "photo": "simhastha",
+    "url": "/simhastha-2028/"
+  },
+  {
     "slug": "where-to-stay-in-ujjain",
     "label": "Area guide",
     "title": "Where to stay in Ujjain: choosing the right area",
@@ -22,13 +33,33 @@
     "url": "/guides/mahakal-darshan-bhasma-aarti/"
   },
   {
-    "slug": "simhastha-2028-accommodation",
-    "label": "Event guide",
-    "title": "Simhastha 2028: plan your stay early",
-    "summary": "Why rooms fill quickly around Simhastha, and how to plan accommodation well ahead.",
-    "pageTitle": "Simhastha 2028 Ujjain: Planning Your Accommodation",
-    "description": "Planning to visit Ujjain for Simhastha 2028? How to plan your accommodation early. Guide coming soon on HotelsUjjain.in.",
-    "photo": "simhastha",
-    "url": "/guides/simhastha-2028-accommodation/"
+    "slug": "places-to-visit-in-ujjain",
+    "label": "Sightseeing",
+    "title": "Places to visit in Ujjain",
+    "summary": "Temples, ghats and historic sites, grouped by where they are, with the nearest area to stay.",
+    "pageTitle": "Places to Visit in Ujjain: Temples, Ghats and Sights",
+    "description": "Places to visit in Ujjain, from Mahakaleshwar and Mahakal Lok to Ram Ghat, Harsiddhi, Kal Bhairav and Mangalnath, with the nearest area to stay.",
+    "status": "published",
+    "url": "/guides/places-to-visit-in-ujjain/"
+  },
+  {
+    "slug": "how-to-reach-ujjain",
+    "label": "Travel",
+    "title": "How to reach Ujjain",
+    "summary": "By train, by air via Indore, or by road, and where to stay for each way of arriving.",
+    "pageTitle": "How to Reach Ujjain by Train, Air and Road",
+    "description": "How to reach Ujjain by train (Ujjain Junction), by air via Indore airport, or by bus and road, and which area to stay in for each.",
+    "status": "published",
+    "url": "/guides/how-to-reach-ujjain/"
+  },
+  {
+    "slug": "ujjain-to-omkareshwar",
+    "label": "Trip planner",
+    "title": "Ujjain and Omkareshwar: two Jyotirlingas in one trip",
+    "summary": "How far it is, ways to plan the trip, and where to stay in Ujjain.",
+    "pageTitle": "Ujjain to Omkareshwar: Planning a Two-Jyotirlinga Trip",
+    "description": "Planning Mahakaleshwar and Omkareshwar in one trip? Distance from Ujjain, how to get there, ways to plan the days, and where to stay in Ujjain.",
+    "status": "published",
+    "url": "/guides/ujjain-to-omkareshwar/"
   }
 ]

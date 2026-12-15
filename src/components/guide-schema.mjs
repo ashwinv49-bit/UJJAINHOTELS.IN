@@ -4,6 +4,7 @@
  * HotelsUjjain.in as author/publisher. No ratings, reviews or prices.
  * Props: headline="…" published="YYYY-MM-DD" modified="YYYY-MM-DD" crumb="…"
  *        section="Travel guides" section-path="/guides/" (parent breadcrumb; defaults shown)
+ *        top="true" for a top-level page (Home › page, no parent section)
  */
 export default function guideSchema({ site, page }, props = {}) {
   const base = site.url.replace(/\/$/, '');
@@ -21,14 +22,15 @@ export default function guideSchema({ site, page }, props = {}) {
     author: org,
     publisher: { ...org, logo: { '@type': 'ImageObject', url: `${base}/assets/icons/logo-512.png` } },
   };
+  const trail = [
+    { name: 'Home', item: `${base}/` },
+    ...(props.top === 'true' ? [] : [{ name: props.section || 'Travel guides', item: `${base}${props.sectionPath || '/guides/'}` }]),
+    { name: props.crumb || props.headline || page.title, item: url },
+  ];
   const crumbs = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: `${base}/` },
-      { '@type': 'ListItem', position: 2, name: props.section || 'Travel guides', item: `${base}${props.sectionPath || '/guides/'}` },
-      { '@type': 'ListItem', position: 3, name: props.crumb || props.headline || page.title, item: url },
-    ],
+    itemListElement: trail.map((c, i) => ({ '@type': 'ListItem', position: i + 1, ...c })),
   };
   const script = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
   return script(article) + script(crumbs);

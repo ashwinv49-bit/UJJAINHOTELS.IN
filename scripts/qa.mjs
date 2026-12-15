@@ -45,6 +45,13 @@ const OFFICIAL_SOURCES = new Set([
   'shrimahakaleshwar.mp.gov.in',
   'www.mptourism.com',
   'ujjain.nic.in',
+  // Simhastha 2028 page and guides (Dec 2026): Government of India press releases,
+  // MP government public relations, and the official Omkareshwar temple website.
+  'www.pib.gov.in',
+  'pib.gov.in',
+  'www.mpinfo.org',
+  'shriomkareshwar.org',
+  'www.shriomkareshwar.org',
 ]);
 
 for (const file of htmlFiles) {
@@ -130,7 +137,7 @@ for (const file of htmlFiles) {
     if (!/\brel="[^"]*\bnoopener\b[^"]*"/.test(m[0])) err(`target=_blank without rel=noopener: ${m[0].slice(0, 90)}`);
   }
 
-  const isGuide = rel.startsWith('/guides/') && rel !== '/guides/index.html';
+  const isGuide = (rel.startsWith('/guides/') && rel !== '/guides/index.html') || rel.startsWith('/simhastha-2028/');
   const isPuja = rel.startsWith('/puja/');
   const visibleText = (h) => h.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' ');
 

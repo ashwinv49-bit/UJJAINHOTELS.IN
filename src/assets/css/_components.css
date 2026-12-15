@@ -311,8 +311,9 @@
   margin-top: var(--space-4);
 }
 
-/* Mobile: collapsible panel (JS adds .js to <html>; without JS the nav simply shows) */
-@media (max-width: 959.98px) {
+/* Mobile and tablet: collapsible panel (JS adds .js to <html>; without JS the nav simply shows).
+   Breakpoint 1160px: seven menu items plus the brand need about 1,150px on one line (Dec 2026, Simhastha 2028 added). */
+@media (max-width: 1159.98px) {
   .site-header__inner {
     flex-wrap: wrap;
   }
@@ -324,7 +325,7 @@
     display: none;
   }
 }
-@media (min-width: 960px) {
+@media (min-width: 1160px) {
   .nav-toggle {
     display: none;
   }
@@ -342,6 +343,7 @@
     padding: 0.4rem 0;
     border-bottom: 2px solid transparent;
     font-size: 0.95rem;
+    white-space: nowrap;
   }
   .site-nav__link:hover {
     border-bottom-color: var(--gold-500);
