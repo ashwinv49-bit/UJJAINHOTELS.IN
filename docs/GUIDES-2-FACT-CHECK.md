@@ -114,6 +114,18 @@ Topics other Ujjain websites cover, written in our own words from official sourc
 
 **How to reach:** only a new link to "When to visit". No new facts.
 
+## F. Expected Simhastha 2028 dates (added 15 Dec 2026, your choice "Add as expected")
+**Not official.** We searched the MP government press site (mpinfo.org), the Ujjain district website and PIB on 15 Dec 2026 and found no official notice of these dates. They are shown on the page labelled "Expected dates, not yet official". The news pages could not be opened directly from our environment; the dates come from their text as shown in web search.
+
+| # | Expected date (as reported) | Source |
+|---|---|---|
+| 60 | Simhastha 2028 runs **27 March to 27 May 2028** | Patrika (news, Hindi) |
+| 61 | Shahi Snan: **Sunday 9 April**, **Sunday 23 April**, **Monday 8 May 2028** | Times Now Hindi; Patrika says the Shahi Snan window of 9 April–8 May was decided at an officials' review meeting |
+| 62 | **7 other bathing days** (parv snan) are mentioned, with no reliable list | Patrika |
+| 63 | Other websites give different Shahi Snan days (e.g. 24 April), and one statement gives **28 March** as the start | Free Press Journal and travel websites (not cited on the page) |
+
+**When the official schedule comes out:** replace the news citations with the official notice, remove the "expected" label, and update this list.
+
 ## Site changes in the same preview
 - **Menu:** "Simhastha 2028" added. On screens narrower than 1,160 px the menu now opens from the Menu button, so the labels never squeeze onto two lines.
 - **Homepage:** a new "Coming to Ujjain for Simhastha 2028?" band before the travel guides.
