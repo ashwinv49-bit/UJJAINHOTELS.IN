@@ -5,6 +5,7 @@ const NAV = [
   { label: 'Areas', href: '/#areas' },
   { label: 'Travel guides', href: '/guides/' },
   { label: 'Puja in Ujjain', href: '/puja/' },
+  { label: 'Simhastha 2028', href: '/simhastha-2028/' },
   { label: 'For hotel owners', href: '/list-your-hotel/' },
   { label: 'About', href: '/about/' },
 ];
