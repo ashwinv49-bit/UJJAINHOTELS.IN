@@ -5,6 +5,7 @@
  * Props: headline="…" published="YYYY-MM-DD" modified="YYYY-MM-DD" crumb="…"
  *        section="Travel guides" section-path="/guides/" (parent breadcrumb; defaults shown)
  *        top="true" for a top-level page (Home › page, no parent section)
+ *        home="…" the "Home" crumb in the page's language (default "Home")
  */
 export default function guideSchema({ site, page }, props = {}) {
   const base = site.url.replace(/\/$/, '');
@@ -16,14 +17,14 @@ export default function guideSchema({ site, page }, props = {}) {
     headline: props.headline || page.title,
     description: page.description,
     mainEntityOfPage: url,
-    inLanguage: site.lang,
+    inLanguage: page.lang || site.lang,
     ...(props.published ? { datePublished: props.published } : {}),
     ...(props.modified || props.published ? { dateModified: props.modified || props.published } : {}),
     author: org,
     publisher: { ...org, logo: { '@type': 'ImageObject', url: `${base}/assets/icons/logo-512.png` } },
   };
   const trail = [
-    { name: 'Home', item: `${base}/` },
+    { name: props.home || 'Home', item: `${base}/` },
     ...(props.top === 'true' ? [] : [{ name: props.section || 'Travel guides', item: `${base}${props.sectionPath || '/guides/'}` }]),
     { name: props.crumb || props.headline || page.title, item: url },
   ];

@@ -645,6 +645,32 @@
 .guide-link + .guide-link {
   margin-top: var(--space-2);
 }
+.stay-block__note {
+  font-size: var(--step--1);
+  color: var(--color-text-muted);
+}
+
+/* ---- Language switch and Hindi pages (16 Dec 2026) ----------------------
+   Our self-hosted fonts are Latin only, so Devanagari text uses the phone's own
+   Hindi font. Headings switch to the body stack (a serif fallback for Devanagari
+   looks mismatched), and lines get a little more room for the matras. */
+.lang-switch {
+  font-size: var(--step--1);
+  font-weight: 600;
+}
+/* Plain selectors on purpose: the build's CSS minifier drops the space before ":is(",
+   which would turn "main:lang(hi) :is(h1)" into "main:lang(hi):is(h1)". */
+main:lang(hi) h1,
+main:lang(hi) h2,
+main:lang(hi) h3 {
+  font-family: var(--font-body);
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: var(--leading-snug);
+}
+main:lang(hi) {
+  line-height: 1.75;
+}
 
 /* ---- Contact email line --------------------------------------------------- */
 .contact-email {

@@ -1,8 +1,13 @@
 import { icon } from './_lib.mjs';
 
-/** Visible on every page while data/site.json → "prototype": true. */
+/**
+ * Notice bar at the top of every page.
+ * - Local design builds with sample listings: always shown (rule 2: sample content needs a visible notice).
+ * - Otherwise only while data/site.json → "prototype": true.
+ *   The owner switched it off on 16 Dec 2026, after the site launched on Google.
+ */
 export default function prototypeBar({ site }) {
-  if (!site.prototype) return '';
+  if (!site.prototype && !site.showSamples) return '';
   const text = site.showSamples
     ? 'listings shown are labelled samples, not real hotels.'
     : 'this guide is still being built.';

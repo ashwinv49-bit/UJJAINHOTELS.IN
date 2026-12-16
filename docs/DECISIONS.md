@@ -124,6 +124,11 @@ Connected (checked 23 Nov 2026). It shows 0 searches so far, as expected while t
   - we never promise results or show prices.
 - **Your to-dos:** WhatsApp number; find 2–3 pandits and agree prices and your fee (see `docs/PUJA-LEADS.md`); share Nalkheda numbers for an earnings comparison.
 
+### 25. Hindi Simhastha page and prototype bar: ✅ decided by you (16 Dec 2026)
+- **Hindi page:** `/hi/simhastha-2028/`, a full Hindi version of the Simhastha 2028 page with the same facts, sources and "अपेक्षित तिथियाँ, अभी आधिकारिक नहीं" label. Both pages link to each other ("यह पेज हिंदी में पढ़ें" / "Read this page in English") and tell Google about each other (hreflang). The menu, footer and the pages it links to stay in English for now; the page says so.
+- **Prototype bar:** removed from the live site (`"prototype": false`). It still shows in local design builds with sample listings, because samples must carry a notice.
+- **Visitor counting:** not now. You use Search Console, which shows Google search visitors only (not WhatsApp, social or direct visits).
+
 ### 24. Simhastha 2028 as the main future focus: ✅ decided by you (15 Dec 2026)
 - **Why:** "it will be main in future". Simhastha is held once every 12 years, and demand for rooms will peak in 2028.
 - **Built:** a dedicated page `/simhastha-2028/` (in the menu and on the homepage), plus guides for places to visit, how to reach Ujjain, and Ujjain + Omkareshwar.

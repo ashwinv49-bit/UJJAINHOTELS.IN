@@ -359,6 +359,9 @@ async function buildPages(data, generatedPages = []) {
     page.robots = page.noindex ? 'noindex, nofollow' : 'index, follow';
     page.ogImage = site.url.replace(/\/$/, '') + (page.ogImage || site.defaultOgImage);
     page.ogType = page.ogType || 'website';
+    // Language: pages default to the site language; a translated page sets lang/locale in its front matter.
+    page.lang = page.lang || site.lang;
+    page.locale = page.locale || site.locale;
 
     if (!page.title) warn(`${page.source}: missing title`);
     if (!page.description) warn(`${page.source}: missing description`);
@@ -371,6 +374,22 @@ async function buildPages(data, generatedPages = []) {
       titles.set(page.title, page.source);
       descriptions.set(page.description, page.source);
     }
+  }
+
+  // Translations (front matter "translation: /other/path/"): both pages get reciprocal hreflang links,
+  // with x-default pointing at the page in the site language. A missing or one-way pair fails the build.
+  const byPath = new Map(pages.map((p) => [p.path, p]));
+  for (const page of pages) {
+    if (!page.translation) continue;
+    const other = byPath.get(page.translation);
+    if (!other || other.stub) throw new Error(`${page.source}: translation ${page.translation} does not exist`);
+    if (other.translation !== page.path) throw new Error(`${page.source}: ${page.translation} must link back with translation: ${page.path}`);
+    if (page.noindex || other.noindex) continue;
+    const pair = [page, other];
+    const fallback = pair.find((p) => p.lang === site.lang) || page;
+    page.headExtra = (page.headExtra || '') +
+      pair.map((p) => `<link rel="alternate" hreflang="${p.lang}" href="${p.canonical}">`).join('') +
+      `<link rel="alternate" hreflang="x-default" href="${fallback.canonical}">`;
   }
 
   for (const page of pages) {

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="{{ site.lang }}">
+<html lang="{{ page.lang }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,7 +10,7 @@
 
   <meta property="og:type" content="{{ page.ogType }}">
   <meta property="og:site_name" content="{{ site.domainLabel }}">
-  <meta property="og:locale" content="{{ site.locale }}">
+  <meta property="og:locale" content="{{ page.locale }}">
   <meta property="og:title" content="{{ page.title }}">
   <meta property="og:description" content="{{ page.description }}">
   <meta property="og:url" content="{{ page.canonical }}">
@@ -36,7 +36,7 @@
   {{{ page.structuredData }}}
 </head>
 <body class="{{ page.bodyClass }}">
-  <a class="skip-link" href="#main">Skip to main content</a>
+  <a class="skip-link" href="#main" lang="{{ site.lang }}">Skip to main content</a>
   {{> icons }}
   {{> prototype-bar }}
   {{> header }}

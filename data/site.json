@@ -7,7 +7,7 @@
   "lang": "en-IN",
   "locale": "en_IN",
   "indexing": true,
-  "prototype": true,
+  "prototype": false,
   "themeColor": "#172E35",
   "defaultOgImage": "/assets/images/og/og-default.jpg",
   "contact": {
