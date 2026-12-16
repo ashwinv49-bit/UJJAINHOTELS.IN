@@ -127,8 +127,8 @@ Connected (checked 23 Nov 2026). It shows 0 searches so far, as expected while t
 ### 24. Simhastha 2028 as the main future focus: ✅ decided by you (15 Dec 2026)
 - **Why:** "it will be main in future". Simhastha is held once every 12 years, and demand for rooms will peak in 2028.
 - **Built:** a dedicated page `/simhastha-2028/` (in the menu and on the homepage), plus guides for places to visit, how to reach Ujjain, and Ujjain + Omkareshwar.
-- **Rule:** official 2028 dates are **not announced yet** (checked 15 Dec 2026). We don't copy unofficial dates from other websites. Add the official dates and bathing days as soon as the MP government publishes them.
-- **Fact list:** `docs/GUIDES-2-FACT-CHECK.md` (waiting for your check).
+- **Rule (updated 15 Dec 2026, your choice "Add as expected"):** no official government notice of the 2028 dates yet. The page shows the dates **reported in the news** (27 March–27 May 2028; Shahi Snan 9 April, 23 April, 8 May), always labelled **"Expected dates, not yet official"**, with the news reports cited. No Event structured data for these dates. `scripts/qa.mjs` allows the two news sites only on this page, and only while the label is shown. When the MP government publishes the official schedule, replace the news citations with it and remove the label.
+- **Fact list:** `docs/GUIDES-2-FACT-CHECK.md` (lines 1–59 approved; lines 60–63 for the expected dates).
 
 ### 22. Digital PDF products: decision pending
 Research summary is in the plan of 25 Nov (also `docs/AFFILIATE-LINKS.md` §6). **Recommended first product:** a "Mahakal darshan & Bhasma Aarti planner" built only from official sources and checked by you, sold through a hosted checkout (Topmate or Instamojo; we never process payments ourselves). **You decide:** product, platform and price. Then I prepare a separate plan.

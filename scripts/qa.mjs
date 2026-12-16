@@ -54,6 +54,14 @@ const OFFICIAL_SOURCES = new Set([
   'www.shriomkareshwar.org',
 ]);
 
+// News reports, NOT official sources. Allowed only on the Simhastha 2028 page, and only while
+// that page labels the dates as "expected" (owner's decision, 15 Dec 2026: show the dates reported
+// in the news, clearly labelled, until the government publishes an official schedule).
+const NEWS_REPORTS = new Set([
+  'www.patrika.com',
+  'www.timesnowhindi.com',
+]);
+
 for (const file of htmlFiles) {
   const rel = '/' + path.relative(DIST, file).replace(/\\/g, '/');
   const html = await readFile(file, 'utf8');
@@ -159,7 +167,9 @@ for (const file of htmlFiles) {
       const host = new URL(a[1].replace(/&amp;/g, '&')).hostname;
       const own = ORIGIN && a[1].startsWith(ORIGIN);
       const sponsored = /\brel="[^"]*\bsponsored\b[^"]*"/.test(a[0]);
-      if (!own && !OFFICIAL_SOURCES.has(host) && !sponsored) err(`guide links to a non-official, non-partner site: ${a[1]}`);
+      const news = NEWS_REPORTS.has(host) && rel.startsWith('/simhastha-2028/');
+      if (news && !/Expected dates, not yet official/.test(visibleText(html))) err(`links to a news report but the page does not label the dates "Expected dates, not yet official": ${a[1]}`);
+      if (!own && !OFFICIAL_SOURCES.has(host) && !sponsored && !news) err(`guide links to a non-official, non-partner site: ${a[1]}`);
     }
   }
 }

@@ -28,7 +28,7 @@
 ## What we deliberately left out, and why
 | Left out | Why |
 |---|---|
-| **Simhastha 2028 dates and Shahi Snan dates** | Not officially announced. Other sites show dates that disagree with each other. We'll add them only from an official notice. |
+| **Simhastha 2028 dates and Shahi Snan dates** | Not officially announced. *Update 15 Dec 2026:* at your request, the page now shows the dates reported in the news, labelled "Expected dates, not yet official" (see `docs/DECISIONS.md` #24). |
 | **Tent city details, prices and booking links** | No official announcement found. Mentioned only as "news reports mention plans". |
 | **Lists of dharamshalas and hotels with prices or phone numbers** | We can't verify them, and copying another site's list breaks your rules. Hotel listings stay paused. |
 | **"Best food" and restaurant lists** | No official source; would be our opinion or copied. |
