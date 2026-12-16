@@ -29,6 +29,7 @@ const PAGES = [
   '/puja/', '/puja/kaal-sarp-dosh-puja-ujjain/', '/puja/mangal-dosh-bhat-puja-ujjain/',
   '/about/', '/contact/', '/privacy-policy/', '/terms/',
   '/simhastha-2028/', '/guides/places-to-visit-in-ujjain/', '/guides/how-to-reach-ujjain/', '/guides/ujjain-to-omkareshwar/',
+  '/hi/simhastha-2028/',
 ];
 // Placeholder profile exists only in local design builds; checked when present.
 const OPTIONAL_PAGES = ['/hotels/placeholder-hotel-a/'];
@@ -61,7 +62,10 @@ const pass = (m) => console.log(`  ✓ ${m}`);
         if (overflow > 0) fail(`${vp.name} ${p}: horizontal overflow of ${overflow}px`);
         const fontsOk = await page.evaluate(async () => {
           await document.fonts.ready;
-          return ['Inter', 'Playfair Display'].every((f) => document.fonts.check(`16px "${f}"`));
+          // Hindi pages set their headings in the body font (Playfair has no Devanagari), so the
+          // browser may never fetch Playfair there; Inter must still load.
+          const families = document.documentElement.lang.startsWith('hi') ? ['Inter'] : ['Inter', 'Playfair Display'];
+          return families.every((f) => document.fonts.check(`16px "${f}"`));
         });
         if (!fontsOk) fail(`${vp.name} ${p}: web fonts not loaded`);
         if (p === '/') {

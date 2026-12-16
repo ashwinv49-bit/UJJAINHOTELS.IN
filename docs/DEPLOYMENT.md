@@ -118,7 +118,7 @@ See `DECISIONS.md`, decision 1. If you retire the WordPress site and redirect it
 - [ ] `data/site.json → contact.whatsapp` and `contact.email` set
 - [ ] Privacy policy, terms and full affiliate disclosure written and approved
 - [ ] Photos added with credits; `altVerified` set for each
-- [ ] `data/site.json → "prototype": false` and `"indexing": true`
+- [x] `data/site.json → "prototype": false` (16 Dec 2026) and `"indexing": true` (14 Dec 2026)
 - [ ] `npm run qa` and browser QA pass
 - [ ] GitHub linked for continuous deployment; production branch set
 - [ ] Netlify production deploy is live; HTTPS works on apex and www; www → apex 301

@@ -100,7 +100,8 @@ Mobile-first. Two breakpoints, plus the navigation switch:
 | Component | Source | Notes |
 |---|---|---|
 | Header + navigation | `components/header.mjs` | Sticky; collapsible on mobile (`aria-expanded`, Escape closes); visible without JS |
-| Prototype bar | `components/prototype-bar.mjs` | Shown while `site.prototype` is true |
+| Prototype bar | `components/prototype-bar.mjs` | Shown while `site.prototype` is true, and always in local builds with sample listings (off on the live site since 16 Dec 2026) |
+| Language switch | `.lang-switch` (`_sections.css`) | Link to the page's translation, e.g. English ↔ Hindi Simhastha 2028. Hindi pages use the phone's own Devanagari font (our fonts are Latin only) |
 | Search panel | `components/search-form.mjs` | Area + type of stay; routes to collection pages; honest note about prices |
 | Category card | `components/category-grid.mjs` | Gold icon disc, serif title, whole card clickable |
 | **Hotel card** | `components/featured-hotels.mjs → hotelCard()` | Reusable; badges for **Sample** and **Featured · Paid**; WhatsApp + details actions; "No live prices shown" |

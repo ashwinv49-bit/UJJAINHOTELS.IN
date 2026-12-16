@@ -3,7 +3,9 @@ import { esc, brandMark } from './_lib.mjs';
 const list = (items) =>
   `<ul role="list">${items.map((i) => `<li><a href="${i.url}">${esc(i.label)}</a></li>`).join('')}</ul>`;
 
-export default function footer({ site, data, year }) {
+export default function footer({ site, data, year, page }) {
+  // On a translated page the footer stays in English: mark it so screen readers switch language.
+  const lang = page?.lang && page.lang !== site.lang ? ` lang="${esc(site.lang)}"` : '';
   const hotels = data.categories.map((c) => ({ label: c.title, url: c.url }));
   const areas = data.areas.map((a) => ({ label: a.title, url: a.url }));
   const company = [
@@ -20,7 +22,7 @@ export default function footer({ site, data, year }) {
     { label: 'Photo credits', url: '/photo-credits/' },
   ];
 
-  return `<footer class="site-footer on-dark">
+  return `<footer class="site-footer on-dark"${lang}>
   <div class="container site-footer__top">
     <div class="site-footer__intro">
       <a class="brand brand--light" href="/" aria-label="${esc(site.domainLabel)} — home">

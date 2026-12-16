@@ -54,7 +54,7 @@ const OFFICIAL_SOURCES = new Set([
   'www.shriomkareshwar.org',
 ]);
 
-// News reports, NOT official sources. Allowed only on the Simhastha 2028 page, and only while
+// News reports, NOT official sources. Allowed only on the Simhastha 2028 pages (English and Hindi), and only while
 // that page labels the dates as "expected" (owner's decision, 15 Dec 2026: show the dates reported
 // in the news, clearly labelled, until the government publishes an official schedule).
 const NEWS_REPORTS = new Set([
@@ -145,7 +145,8 @@ for (const file of htmlFiles) {
     if (!/\brel="[^"]*\bnoopener\b[^"]*"/.test(m[0])) err(`target=_blank without rel=noopener: ${m[0].slice(0, 90)}`);
   }
 
-  const isGuide = (rel.startsWith('/guides/') && rel !== '/guides/index.html') || rel.startsWith('/simhastha-2028/');
+  const isSimhastha = rel.startsWith('/simhastha-2028/') || rel.startsWith('/hi/simhastha-2028/');
+  const isGuide = (rel.startsWith('/guides/') && rel !== '/guides/index.html') || isSimhastha;
   const isPuja = rel.startsWith('/puja/');
   const visibleText = (h) => h.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' ');
 
@@ -167,8 +168,9 @@ for (const file of htmlFiles) {
       const host = new URL(a[1].replace(/&amp;/g, '&')).hostname;
       const own = ORIGIN && a[1].startsWith(ORIGIN);
       const sponsored = /\brel="[^"]*\bsponsored\b[^"]*"/.test(a[0]);
-      const news = NEWS_REPORTS.has(host) && rel.startsWith('/simhastha-2028/');
-      if (news && !/Expected dates, not yet official/.test(visibleText(html))) err(`links to a news report but the page does not label the dates "Expected dates, not yet official": ${a[1]}`);
+      const news = NEWS_REPORTS.has(host) && isSimhastha;
+      if (news && !/Expected dates, not yet official|अपेक्षित तिथियाँ, अभी आधिकारिक नहीं/.test(visibleText(html)))
+        err(`links to a news report but the page does not label the dates "Expected dates, not yet official" (Hindi: "अपेक्षित तिथियाँ, अभी आधिकारिक नहीं"): ${a[1]}`);
       if (!own && !OFFICIAL_SOURCES.has(host) && !sponsored && !news) err(`guide links to a non-official, non-partner site: ${a[1]}`);
     }
   }

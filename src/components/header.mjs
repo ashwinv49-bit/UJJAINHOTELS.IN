@@ -16,7 +16,9 @@ export default function header({ site, page }) {
     return `<li><a class="site-nav__link" href="${item.href}"${current}>${esc(item.label)}</a></li>`;
   }).join('');
 
-  return `<header class="site-header" data-header>
+  // On a translated page the menu stays in English: mark it so screen readers switch language.
+  const lang = page.lang && page.lang !== site.lang ? ` lang="${esc(site.lang)}"` : '';
+  return `<header class="site-header" data-header${lang}>
   <div class="container site-header__inner">
     <a class="brand" href="/" aria-label="${esc(site.domainLabel)} — home">
       ${brandMark()}

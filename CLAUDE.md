@@ -40,7 +40,7 @@ Read this before doing any work in this repository. These are the owner's standi
 - **Hotel listings:** one JSON file per hotel in `data/hotels/`. Statuses `draft` → `contacted` → `verified`. **Only verified records with a complete verification block are published** (rules in `scripts/lib/hotels.mjs`; guide in `docs/HOTELS.md`). Never change `lastVerified` without re-checking with the property. Run `npm run hotels` to see what's public.
 - **Sample content never goes public:** sample hotels render only in local design builds. Every Netlify build (live site and Deploy Previews) hides them (`site.showSamples`, set in `scripts/build.mjs`), and the build fails if sample markup leaks.
 - **Before every hand-off:** `npm run qa` (strict build + static QA) and `node scripts/qa-browser.cjs` (layouts, console errors, accessibility).
-- **Launched on Google 14 Dec 2026** (owner's go): `data/site.json → "indexing": true`; `"prototype": true` (bar still shown) until the owner says otherwise. Hotel/area collection pages stay `noindex` while they have no real content (`realCount === 0` rule in `scripts/build.mjs`). Non-production Netlify builds are always `noindex`.
+- **Launched on Google 14 Dec 2026** (owner's go): `data/site.json → "indexing": true`. Prototype bar **removed** (owner, 16 Dec 2026: `"prototype": false`); it still shows in local design builds with sample listings, because samples need a visible notice. Hotel/area collection pages stay `noindex` while they have no real content (`realCount === 0` rule in `scripts/build.mjs`). Non-production Netlify builds are always `noindex`.
 - Report honestly: say what was verified and what wasn't.
 - The owner reads on a phone and prefers short, simple explanations.
 
