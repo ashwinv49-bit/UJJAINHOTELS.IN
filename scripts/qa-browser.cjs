@@ -29,7 +29,7 @@ const PAGES = [
   '/puja/', '/puja/kaal-sarp-dosh-puja-ujjain/', '/puja/mangal-dosh-bhat-puja-ujjain/',
   '/about/', '/contact/', '/privacy-policy/', '/terms/',
   '/simhastha-2028/', '/guides/places-to-visit-in-ujjain/', '/guides/how-to-reach-ujjain/', '/guides/ujjain-to-omkareshwar/',
-  '/hi/simhastha-2028/',
+  '/hi/simhastha-2028/', '/hi/guides/mahakal-darshan-bhasma-aarti/',
 ];
 // Placeholder profile exists only in local design builds; checked when present.
 const OPTIONAL_PAGES = ['/hotels/placeholder-hotel-a/'];

@@ -146,7 +146,7 @@ for (const file of htmlFiles) {
   }
 
   const isSimhastha = rel.startsWith('/simhastha-2028/') || rel.startsWith('/hi/simhastha-2028/');
-  const isGuide = (rel.startsWith('/guides/') && rel !== '/guides/index.html') || isSimhastha;
+  const isGuide = (rel.startsWith('/guides/') && rel !== '/guides/index.html') || rel.startsWith('/hi/guides/') || isSimhastha;
   const isPuja = rel.startsWith('/puja/');
   const visibleText = (h) => h.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' ');
 
