@@ -41,5 +41,19 @@ Please check each line and tell me ✅ correct, ❌ wrong (with the right versio
 | 21 | Dewas Road: "a main road out of the city, suited to travellers with their own vehicle" |
 | 22 | Quick answer: is each recommendation right for that kind of traveller? Anything missing? |
 
+## C. Hindi version of guide A (18 Dec 2026)
+- **Page:** `/hi/guides/mahakal-darshan-bhasma-aarti/`. Lines 1–11 above, translated into Hindi. No new facts.
+- **Re-checked on 18 Dec 2026** (official-domain web search on shrimahakaleshwar.mp.gov.in; the site itself can't be opened from here):
+  - advance booking opens on the 1st of the previous month at 8:00 AM;
+  - tatkal booking opens 1 day before at 8:00 AM;
+  - helpdesk 1800 233 1008.
+  - All unchanged. The services page listed Advance Bhasmaarti for January 2027, which matches the rule.
+- **Not added (news only, not confirmed on the official website):**
+  - one Bhasma Aarti permit per mobile number every 3 months;
+  - offline counter permission closed;
+  - fee amounts.
+  - Add these only if the official website confirms them.
+- **Line 4 wording:** in Hindi it says "जिस महीने आप जाना चाहते हैं, उससे पिछले महीने की 1 तारीख", i.e. the 1st of the month before your visit.
+
 ## What happens next
 I correct anything you mark, re-run the checks, and update the preview. The guides go live only after your "go".

@@ -129,6 +129,17 @@ Connected (checked 23 Nov 2026). It shows 0 searches so far, as expected while t
 - **Prototype bar:** removed from the live site (`"prototype": false`). It still shows in local design builds with sample listings, because samples must carry a notice.
 - **Visitor counting:** not now. You use Search Console, which shows Google search visitors only (not WhatsApp, social or direct visits).
 
+### 26. Hindi Mahakal guide: ✅ chosen by you (18 Dec 2026, "Hindi Mahakal guide")
+- **Page:** `/hi/guides/mahakal-darshan-bhasma-aarti/`, a Hindi version of the Mahakal darshan & Bhasma Aarti guide with the same facts and sources (no new facts). Both pages link to each other and carry hreflang, like the Simhastha pair. The Hindi Simhastha page now links to it.
+- **Facts:** booking times and helpdesk re-checked on the official temple website (by search) on 18 Dec 2026; unchanged. See `docs/GUIDE-FACT-CHECK.md` §C.
+
+### 27. Booking links through Stay22: decision pending (18 Dec 2026)
+- **What:** Stay22 is a free affiliate network (commission only, no fee). One account gives tracked links to Booking.com, Agoda and Expedia, and a link can point to any page on those sites. That would cover the Booking.com and Agoda buttons: **18 of our 33 partner-link spots**, which no network we have joined can fill today.
+- **Seen in use:** a competitor (hotelsinujjain.in) links to Booking.com, Agoda and Expedia this way.
+- **Unknowns:** Stay22 publishes no commission rate for India. Payout is by PayPal or bank, from US$100. Read the terms at signup.
+- **Your to-do (if yes):** sign up as a publisher and send me your Stay22 ID (`aid`). I then fill the Booking.com and Agoda links and switch the buttons on, after a preview and your "go".
+- **Unchanged:** MakeMyTrip (INRDeals) and Goibibo (EarnKaro) still need links you create in those dashboards.
+
 ### 24. Simhastha 2028 as the main future focus: ✅ decided by you (15 Dec 2026)
 - **Why:** "it will be main in future". Simhastha is held once every 12 years, and demand for rooms will peak in 2028.
 - **Built:** a dedicated page `/simhastha-2028/` (in the menu and on the homepage), plus guides for places to visit, how to reach Ujjain, and Ujjain + Omkareshwar.
@@ -136,4 +147,4 @@ Connected (checked 23 Nov 2026). It shows 0 searches so far, as expected while t
 - **Fact list:** `docs/GUIDES-2-FACT-CHECK.md` (lines 1–59 approved; lines 60–63 for the expected dates).
 
 ### 22. Digital PDF products: decision pending
-Research summary is in the plan of 25 Nov (also `docs/AFFILIATE-LINKS.md` §6). **Recommended first product:** a "Mahakal darshan & Bhasma Aarti planner" built only from official sources and checked by you, sold through a hosted checkout (Topmate or Instamojo; we never process payments ourselves). **You decide:** product, platform and price. Then I prepare a separate plan.
+Research summary is in the plan of 25 Nov (also `docs/AFFILIATE-LINKS.md` §6). **Recommended first product:** a "Mahakal darshan & Bhasma Aarti planner" built only from official sources and checked by you, sold through a hosted checkout (Topmate or Instamojo; we never process payments ourselves). **You decide:** product, platform and price. **Plan (18 Dec 2026):** `docs/PDF-GUIDE-PLAN.md`.
