@@ -27,16 +27,24 @@ export function partnerBlock(links, c = {}) {
 </div>`;
   }
 
+  // A link that opens the partner's home page (not Ujjain) says so, so visitors know to search for Ujjain there.
+  const scopeFor = (l) =>
+    l.landing === 'home'
+      ? `Opens the ${esc(l.name)} home page: search “Ujjain”`
+      : l.scope === 'area' && scopeLabel
+        ? esc(scopeLabel)
+        : 'All Ujjain stays';
   const items = links
     .map(
       (l) => `<li class="partner-item">
       <a class="btn btn--ghost btn--block" href="${esc(l.url)}" rel="sponsored nofollow noopener" target="_blank" data-partner="${esc(l.partner)}">Check prices on ${esc(l.name)} ${icon('external')}<span class="partner-label">Partner link</span></a>
-      <span class="partner-item__scope">${l.scope === 'area' && scopeLabel ? esc(scopeLabel) : 'All Ujjain stays'}</span>
+      <span class="partner-item__scope">${scopeFor(l)}</span>
     </li>`
     )
     .join('');
 
-  return `<div class="partner-block" data-partner-block>
+  // c.lang: set on pages in another language (e.g. Hindi), because this block is in English.
+  return `<div class="partner-block" data-partner-block${c.lang ? ` lang="${esc(c.lang)}"` : ''}>
   <h2>Check hotels on trusted booking sites</h2>
   <p>Compare rooms, photos, guest reviews and prices on these booking sites. You book and pay there, not with us.</p>
   <ul class="partner-list" role="list">${items}</ul>

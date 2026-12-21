@@ -140,6 +140,20 @@ Connected (checked 23 Nov 2026). It shows 0 searches so far, as expected while t
 - **Your to-do (if yes):** sign up as a publisher and send me your Stay22 ID (`aid`). I then fill the Booking.com and Agoda links and switch the buttons on, after a preview and your "go".
 - **Unchanged:** MakeMyTrip (INRDeals) and Goibibo (EarnKaro) still need links you create in those dashboards.
 
+### 28. Use the Nalkheda.in affiliate links now: ✅ decided by you (18 Dec 2026)
+- **Your words:** "use previous booking link MakeMyTrip and Booking.com everywhere, update later all the EarnKaro affiliated links"; "links are affiliated, used in nalkheda.in".
+- **Links (from nalkheda.in `hotel-links.js`):**
+  - Booking.com: `https://bitli.in/lYFh6JH`, a Booking.com search for Ujjain (it earned the Nalkheda bookings).
+  - MakeMyTrip: `https://bitli.in/280AF5M`, which opens the MakeMyTrip **home page**, not Ujjain. The button says "Opens the MakeMyTrip home page: search “Ujjain”".
+- **Where (22 pages; not on the legal, contact or about pages):**
+  - every hotel page (`/hotels/`, all areas and categories);
+  - the homepage (below "Where to stay in Ujjain");
+  - the where-to-stay guide and the Mahakal guides (English and Hindi), using the `partner-city` component;
+  - the "where to stay" block on the puja, Simhastha (English and Hindi) and other guide pages.
+- **Labels:** "Partner link", `rel="sponsored nofollow noopener"`, with the disclosure. Other partners stay off.
+- **Note:** both sites now share these links, so EarnKaro can't tell which site a booking came from.
+- **Later (your to-do):** make links for this site in EarnKaro, such as an Ujjain MakeMyTrip link and area links where EarnKaro allows them. Send them and I'll swap them in.
+
 ### 24. Simhastha 2028 as the main future focus: ✅ decided by you (15 Dec 2026)
 - **Why:** "it will be main in future". Simhastha is held once every 12 years, and demand for rooms will peak in 2028.
 - **Built:** a dedicated page `/simhastha-2028/` (in the menu and on the homepage), plus guides for places to visit, how to reach Ujjain, and Ujjain + Omkareshwar.

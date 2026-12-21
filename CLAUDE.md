@@ -8,6 +8,7 @@ Read this before doing any work in this repository. These are the owner's standi
 - Revenue (long term): hotel **affiliate commissions**, **paid hotel listings** (always labelled), **direct WhatsApp enquiries**, **local advertising**.
 - **Current phase (owner's decision, 25 Nov 2026): affiliate links only.**
   - Visitors choose an area here, then go to booking partners through labelled partner links (`data/affiliate-areas.json` → `trackedUrl`, shown by `scripts/lib/partner-links.mjs` only when tracked and the partner is enabled).
+  - **Live partner links (owner, 18 Dec 2026):** Booking.com and MakeMyTrip, using the owner's EarnKaro links reused from nalkheda.in (city level, in `cityFallback`). The MakeMyTrip link opens its home page, and the button says so. The owner will replace them later with EarnKaro links made for this site.
   - Hotel owners can **register interest on WhatsApp** (`/list-your-hotel/`); listings open later.
   - **Digital PDF guides** are planned (third-party checkout only; product and platform not yet chosen).
   - **Puja WhatsApp enquiries** (owner's decision, 11 Dec 2026): `/puja/` pages (Kaal Sarp Dosh, Mangal Dosh). Enquiries go to the owner's WhatsApp, and the owner connects verified independent pandits. Always say we are **independent, not the temple**; disclose that we may receive a fee from the pandit; **never promise results**, show prices or name pandits until verified (`scripts/qa.mjs` enforces the notice and banned claims). Guide for the owner: `docs/PUJA-LEADS.md`.

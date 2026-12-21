@@ -2,6 +2,10 @@
   "_readme": "Each booking partner's own page for hotels in each Ujjain area. The website shows a partner button ONLY when `trackedUrl` holds the owner's tracking link (from an affiliate network such as EarnKaro or INRDeals) AND the partner is enabled in data/affiliates.json with that link's host listed in its `hosts` (checked by scripts/lib/partner-links.mjs). Untracked research URLs are never shown. Store only partner page links and short page titles; never hotel names, prices, ratings or distances. Evidence: 'opened' = we loaded the page and its title matches; 'exists' = the page loads (partner sends unknown addresses to its 404 page) but its content needs JavaScript; 'search' = found in web/Google search with a matching title, but the partner blocks automated checks, so the owner must test it on a phone; 'openseo' = seen in an OpenSEO Google results check (India, 22 Nov 2026). Report: docs/AFFILIATE-LINKS.md",
   "checked": "2026-11-22",
   "programmes": {
+    "earnkaro": {
+      "status": "Owner's account, already used on nalkheda.in (3 Booking.com bookings at 4% by 20 Nov 2026). From 18 Dec 2026 two of its links are reused here (cityFallback.bookingcom, cityFallback.makemytrip), so earnings from both sites show together in one dashboard.",
+      "linkHost": "bitli.in (short link) → linkredirect.in → partner"
+    },
     "cuelinks": {
       "status": "Owner joined (22 Nov 2026). Campaign approval and link format still to confirm in the dashboard.",
       "subIds": "Up to 5 sub-ID parameters per tracking link (stated on each Cuelinks campaign page).",
@@ -66,10 +70,10 @@
     "airbnb": { "yes": [], "no": ["EarnKaro (deep link N/A; up to ₹220/booking; 30-day cookie; app bookings not tracked)", "Cuelinks (paused by Airbnb)"], "unclear": ["INRDeals (up to ₹220/booking, pre-approved; deep-link wording contradictory)"], "note": "Airbnb's own publisher programme is not taking applications (Help Centre); routes now: Airbnb Creators (social media, via Impact) and Airbnb Demand Program (bloggers). Use as a city-level 'All Ujjain stays' link." }
   },
   "cityFallback": {
-    "bookingcom": { "url": "https://www.booking.com/city/in/ujjain.html", "title": "10 Best Ujjain Hotels, India", "evidence": "opened", "trackedUrl": "" },
+    "bookingcom": { "url": "https://www.booking.com/city/in/ujjain.html", "title": "10 Best Ujjain Hotels, India", "evidence": "opened", "trackedUrl": "https://bitli.in/lYFh6JH", "trackedNote": "Owner's EarnKaro link, reused from nalkheda.in (owner, 18 Dec 2026). Redirects to a Booking.com search for Ujjain (dl= parameter, per nalkheda.in docs/AFFILIATE_LINK_AUDIT.md, 20 Nov 2026). Owner to test on a phone; replace with links made for this site later." },
     "agoda": { "url": "https://www.agoda.com/en-in/city/ujjain-in.html", "title": "Top Hotels in Ujjain", "evidence": "search + exists", "trackedUrl": "" },
     "goibibo": { "url": "https://www.goibibo.com/hotels/hotels-in-ujjain-ct/", "title": "Hotels in Ujjain", "evidence": "search + openseo", "trackedUrl": "" },
-    "makemytrip": { "url": "https://www.makemytrip.com/hotels/ujjain-hotels.html", "title": "Hotels in Ujjain", "evidence": "openseo (Google #1 for 'makemytrip hotels in ujjain')", "trackedUrl": "" },
+    "makemytrip": { "url": "https://www.makemytrip.com/hotels/ujjain-hotels.html", "title": "Hotels in Ujjain", "evidence": "openseo (Google #1 for 'makemytrip hotels in ujjain')", "trackedUrl": "https://bitli.in/280AF5M", "trackedLanding": "home", "trackedNote": "Owner's EarnKaro generic MakeMyTrip link, reused from nalkheda.in (owner, 18 Dec 2026). It opens the MakeMyTrip home page, not Ujjain, so the button says so. Replace with an Ujjain link from the dashboard later." },
     "airbnb": { "url": "https://www.airbnb.co.in/ujjain-india/stays", "title": "Ujjain, India Holiday Rentals", "evidence": "search (28 Nov 2026; Airbnb has no Ujjain area pages, only this city page and individual homestays)", "trackedUrl": "" }
   },
   "areas": {

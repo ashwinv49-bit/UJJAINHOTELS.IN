@@ -39,12 +39,13 @@ export function partnerLinksFor(slug, data) {
   for (const [partner, cfg] of Object.entries(affiliates.partners)) {
     const area = entry.links?.[partner];
     if (area?.url && ok(partner, area.trackedUrl)) {
-      out.push({ partner, name: cfg.name, url: area.trackedUrl, scope: 'area', subid: entry.subid ?? null });
+      out.push({ partner, name: cfg.name, url: area.trackedUrl, scope: 'area', landing: area.trackedLanding ?? null, subid: entry.subid ?? null });
       continue;
     }
     const city = research.cityFallback?.[partner];
     if (city?.url && ok(partner, city.trackedUrl)) {
-      out.push({ partner, name: cfg.name, url: city.trackedUrl, scope: 'city', subid: entry.subid ?? null });
+      // trackedLanding: "home" = the tracked link opens the partner's home page, not Ujjain (the button says so).
+      out.push({ partner, name: cfg.name, url: city.trackedUrl, scope: 'city', landing: city.trackedLanding ?? null, subid: entry.subid ?? null });
     }
   }
   return out;
