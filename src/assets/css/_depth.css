@@ -118,6 +118,21 @@
   box-shadow: 0 0 0 3px var(--gold-200), 0 0 0 5px var(--gold-700), 0 8px 0 3px rgb(15 32 37 / 0.45), 0 34px 60px -24px rgb(0 0 0 / 0.65);
 }
 
+/* ---- Phones: give the 3D art its own band above the headline ------------
+   (on narrow screens the full scene fits in ~210px; otherwise the search panel hides it) */
+@media (max-width: 719px) {
+  .hero__media--3d {
+    inset: 0 0 auto 0;
+    height: 210px;
+  }
+  .hero:has(.hero__media--3d)::before {
+    background: linear-gradient(180deg, rgb(15 32 37 / 0) 0, rgb(15 32 37 / 0) 165px, rgb(15 32 37 / 0.9) 222px, rgb(15 32 37 / 0.96) 100%);
+  }
+  .hero:has(.hero__media--3d) .hero__inner {
+    padding-top: 196px;
+  }
+}
+
 /* ---- Homepage art: depth as you scroll (camera moves through the scene) - */
 @media (prefers-reduced-motion: no-preference) {
   .h3d-diya {
