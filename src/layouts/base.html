@@ -31,7 +31,7 @@
   <link rel="preload" href="/assets/fonts/playfair-display-latin-var.woff2" as="font" type="font/woff2" crossorigin>
   {{{ page.headExtra }}}
   <link rel="stylesheet" href="/assets/css/main.css">
-  <script>document.documentElement.classList.add('js')</script>
+  <script>document.documentElement.classList.add('js');addEventListener('pagereveal',function(e){var o;try{o=JSON.parse(sessionStorage.getItem('vt-origin'));sessionStorage.removeItem('vt-origin')}catch(x){}if(!e.viewTransition||!o)return;var r=document.documentElement;r.style.setProperty('--vt-x',o.x+'px');r.style.setProperty('--vt-y',o.y+'px');r.classList.add('vt-from-dot');e.viewTransition.finished.finally(function(){r.classList.remove('vt-from-dot')})})</script>
   <script src="/assets/js/main.js" defer></script>
   {{{ page.structuredData }}}
 </head>

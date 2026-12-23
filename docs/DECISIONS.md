@@ -154,6 +154,17 @@ Connected (checked 23 Nov 2026). It shows 0 searches so far, as expected while t
 - **Note:** both sites now share these links, so EarnKaro can't tell which site a booking came from.
 - **Later (your to-do):** make links for this site in EarnKaro, such as an Ujjain MakeMyTrip link and area links where EarnKaro allows them. Send them and I'll swap them in.
 
+### 30. 3D design across the site: ✅ chosen by you (23 Dec 2026, "3D feel, fast")
+- **Your words:** "i want 3D design of graphics and all of the site". Your reference video: "How I Build 3D Cinematic Motion Websites using Claude", which uses AI-made cinematic clips plus scroll animation.
+- **Built:**
+  - a new 3D hero illustration (original art);
+  - depth on all cards, buttons and icons;
+  - the map moved up to right after the top of the homepage, with a 3D entrance (the card rises, pins drop, lines connect);
+  - the homepage art moves in depth as you scroll;
+  - pages open in a circle from the tapped map dot.
+- **Rules kept:** no 3D library or WebGL, fast on budget phones, no motion for visitors who turn it off, still accessible (browser QA with axe passes).
+- **Not done (needs your choice):** AI-generated cinematic video like the video's, for example with the connected vidIQ or ElevenLabs tools. It costs credits, makes pages heavier, and AI pictures of real temples could look like real photos, so they would need an "AI illustration" label.
+
 ### 29. Ujjain map with connecting dots (Option A): ✅ chosen by you (23 Dec 2026, "1a 2 also")
 - **What:** our own 3D-look map of Ujjain, drawn as SVG when the site is built (`components/ujjain-map.mjs`, data in `data/ujjain-map.json`). It has a tilted map card, pins that stand up, and gold arcs joining the dots of the one-day route.
 - **Where:**

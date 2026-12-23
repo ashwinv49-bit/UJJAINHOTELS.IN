@@ -196,7 +196,7 @@ export default function ujjainMap({ data }, props = {}) {
     const lift = Math.min(70, Math.hypot(b.x - a.x, b.hy - a.hy) * 0.45) + 18;
     const cx = (a.x + b.x) / 2;
     const cy = Math.min(a.hy, b.hy) - lift;
-    return `<path class="umap__arc" style="--i:${i}" pathLength="1" d="M${a.x} ${a.hy}Q${r1(cx)} ${r1(cy)} ${b.x} ${b.hy}"/>`;
+    return `<path class="umap__arc" pathLength="1" d="M${a.x} ${a.hy}Q${r1(cx)} ${r1(cy)} ${b.x} ${b.hy}"/>`;
   }).join('');
 
   // Draw back to front so nearer pins overlap farther ones.

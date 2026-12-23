@@ -82,17 +82,66 @@
 @media (max-width: 30em) {
   .umap__label--minor { display: none; }
 }
+/* Entrance (3D feel, owner 23 Dec 2026): main.js marks maps .is-pending, then .is-in when
+   they scroll into view. Without JS (or IntersectionObserver) the map is simply static. */
+.umap.is-pending .umap__pin,
+.umap.is-pending .umap__arc { opacity: 0; }
 @media (prefers-reduced-motion: no-preference) {
-  .umap__arc {
+  .umap.is-in svg {
+    transform-origin: 50% 70%;
+    animation: umap-rise 0.9s var(--ease) both;
+  }
+  .umap.is-in .umap__pin {
+    animation: umap-drop 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.25) both;
+    animation-delay: calc(var(--n, 0) * 70ms + 450ms);
+  }
+  .umap.is-in .umap__arc {
     stroke-dashoffset: 1;
     animation: umap-draw 0.8s ease-out forwards;
-    animation-delay: calc(var(--i) * 0.4s + 0.3s);
+    animation-delay: calc(var(--i, 0) * 0.4s + 1.3s);
   }
   .umap__ring {
     transform-box: fill-box;
     transform-origin: center;
     animation: umap-pulse 2.4s ease-out infinite;
   }
+}
+/* Stagger without inline styles (the site's CSP can forbid them). */
+.umap__pin:nth-child(2) { --n: 1; }
+.umap__pin:nth-child(3) { --n: 2; }
+.umap__pin:nth-child(4) { --n: 3; }
+.umap__pin:nth-child(5) { --n: 4; }
+.umap__pin:nth-child(6) { --n: 5; }
+.umap__pin:nth-child(7) { --n: 6; }
+.umap__pin:nth-child(8) { --n: 7; }
+.umap__pin:nth-child(9) { --n: 8; }
+.umap__pin:nth-child(10) { --n: 9; }
+.umap__pin:nth-child(11) { --n: 10; }
+.umap__pin:nth-child(12) { --n: 11; }
+.umap__pin:nth-child(13) { --n: 12; }
+.umap__pin:nth-child(14) { --n: 13; }
+.umap__pin:nth-child(15) { --n: 14; }
+.umap__pin:nth-child(16) { --n: 15; }
+.umap__pin:nth-child(17) { --n: 16; }
+.umap__pin:nth-child(18) { --n: 17; }
+.umap__pin:nth-child(19) { --n: 18; }
+.umap__pin:nth-child(20) { --n: 19; }
+.umap__arc:nth-child(2) { --i: 1; }
+.umap__arc:nth-child(3) { --i: 2; }
+.umap__arc:nth-child(4) { --i: 3; }
+.umap__arc:nth-child(5) { --i: 4; }
+.umap__arc:nth-child(6) { --i: 5; }
+.umap__arc:nth-child(7) { --i: 6; }
+.umap__arc:nth-child(8) { --i: 7; }
+.umap__arc:nth-child(9) { --i: 8; }
+.umap__arc:nth-child(10) { --i: 9; }
+@keyframes umap-rise {
+  from { opacity: 0; transform: perspective(1200px) rotateX(32deg) translateY(40px) scale(0.94); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes umap-drop {
+  from { opacity: 0; transform: translateY(-46px); }
+  to { opacity: 1; transform: none; }
 }
 @keyframes umap-draw { to { stroke-dashoffset: 0; } }
 @keyframes umap-pulse {

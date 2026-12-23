@@ -33,6 +33,7 @@ Read this before doing any work in this repository. These are the owner's standi
 - Colours: deep teal `#172E35`, warm gold `#D5A45A`, ivory `#F7F5F0`, white `#FFFFFF`. Gold is never used as text on light backgrounds (use `--gold-700` `#8C6420`).
 - Fonts: **Playfair Display** (headings) and **Inter** (body), self-hosted.
 - Premium Indian travel feel: clean layouts, generous spacing, readable, accessible. No clutter, no heavy animation, no generic travel-template look.
+- **3D feel (owner, 23 Dec 2026):** the whole site uses a light 3D layer (`_depth.css`): depth on cards, buttons and icon tiles; a 3D-shaded hero illustration; the 3D Ujjain map; pages open from the tapped map dot. There are no 3D libraries or WebGL, motion only runs for visitors who allow it, and tilt only happens with a mouse.
 - Accessibility: WCAG 2.2 AA, touch targets ≥ 44 px, visible focus, works without JavaScript.
 
 ## How we work

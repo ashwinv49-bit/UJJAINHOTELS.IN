@@ -27,6 +27,33 @@
     });
   }
 
+  /* ---- Ujjain map: play the 3D entrance when it scrolls into view ------- */
+  /* Without IntersectionObserver the map simply stays static (no .is-pending). */
+  var maps = document.querySelectorAll('[data-umap]');
+  if (maps.length && 'IntersectionObserver' in window) {
+    var seen = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.remove('is-pending');
+        entry.target.classList.add('is-in');
+        seen.unobserve(entry.target);
+      });
+    }, { threshold: 0.25 });
+    maps.forEach(function (m) {
+      m.classList.add('is-pending');
+      seen.observe(m);
+    });
+  }
+  /* Remember where a map dot was tapped, so the next page can open from it
+     (see the pagereveal handler in base.html and _depth.css). */
+  document.addEventListener('click', function (e) {
+    var dot = e.target.closest && e.target.closest('.umap a');
+    if (!dot) return;
+    try {
+      sessionStorage.setItem('vt-origin', JSON.stringify({ x: Math.round(e.clientX), y: Math.round(e.clientY) }));
+    } catch (err) { /* storage blocked: the page still opens normally */ }
+  });
+
   /* ---- Header shadow once the page scrolls ------------------------------ */
   var header = document.querySelector('[data-header]');
   if (header) {
