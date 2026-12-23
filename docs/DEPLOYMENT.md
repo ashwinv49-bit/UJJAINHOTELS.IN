@@ -87,6 +87,17 @@ node scripts/qa-browser.cjs    # optional: Playwright layout/a11y/search checks
 
 The local preview server (`npm run serve`) applies `dist/_headers` the way Netlify does, so browser QA also catches Content-Security-Policy problems. GitHub Actions (`.github/workflows/ci.yml`) runs the build and static QA on every push; it never deploys.
 
+**Netlify credits (Free plan, checked 23 Dec 2026 in Netlify's docs):**
+- **Allowance:** 300 credits a month. They don't roll over. If they run out, the site **pauses** until the next billing cycle.
+- **Costs:**
+  - each production deploy (every merge to `main`) costs **15 credits**;
+  - Deploy Previews and branch deploys cost **0**;
+  - failed deploys and rollbacks cost **0**;
+  - bandwidth costs about 20 credits per GB, and web requests about 2 credits per 10,000.
+- **So:** bundle changes into one release (one pull request, one "go") rather than many small merges.
+- **December 2026 so far:** 8 production deploys (PR #3 to #10), about 120 credits, assuming the billing cycle started on 1 December.
+- **Where to check the real balance:** Netlify, Team, then Usage & billing. The API key saved in this project's cloud environment no longer works (401 on 23 Dec 2026), so Claude can't read it.
+
 ---
 
 ## 5. What to do with ujjainhotels.in (needs a decision)
