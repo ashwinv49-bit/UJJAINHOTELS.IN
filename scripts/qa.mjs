@@ -37,6 +37,8 @@ const htmlFiles = files.filter((f) => f.endsWith('.html'));
 const idsByPage = new Map();
 const pendingAnchors = [];
 const external = new Set();
+// Attribution links under the Ujjain map (Wikidata CC0, OpenStreetMap ODbL).
+const MAP_CREDIT_HOSTS = new Set(['www.wikidata.org', 'www.openstreetmap.org']);
 // Travel guides may only link out to official sources or to labelled partner (sponsored) links.
 const OFFICIAL_SOURCES = new Set([
   'shrimahakaleshwar.com',
@@ -171,7 +173,9 @@ for (const file of htmlFiles) {
       const news = NEWS_REPORTS.has(host) && isSimhastha;
       if (news && !/Expected dates, not yet official|अपेक्षित तिथियाँ, अभी आधिकारिक नहीं/.test(visibleText(html)))
         err(`links to a news report but the page does not label the dates "Expected dates, not yet official" (Hindi: "अपेक्षित तिथियाँ, अभी आधिकारिक नहीं"): ${a[1]}`);
-      if (!own && !OFFICIAL_SOURCES.has(host) && !sponsored && !news) err(`guide links to a non-official, non-partner site: ${a[1]}`);
+      // Map credits under the Ujjain map (data/ujjain-map.json → credits) are attribution, required by the data licences.
+      const mapCredit = MAP_CREDIT_HOSTS.has(host);
+      if (!own && !OFFICIAL_SOURCES.has(host) && !sponsored && !news && !mapCredit) err(`guide links to a non-official, non-partner site: ${a[1]}`);
     }
   }
 }

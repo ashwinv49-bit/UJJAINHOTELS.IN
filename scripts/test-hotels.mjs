@@ -359,6 +359,37 @@ await test('stay block: shows city-level partner buttons once a partner is track
   assert.ok(html.includes('Check prices on Agoda') && html.includes('rel="sponsored nofollow noopener"'));
 });
 
+console.log('\nUnit tests — Ujjain map (owner, 23 Dec 2026)');
+const ujjainMap = (await import(pathToFileURL(path.join(ROOT, 'src/components/ujjain-map.mjs')).href)).default;
+const mapData = await read('data/ujjain-map.json');
+await test('map data: every place and line has a Wikidata/OSM source and a real position; area pages map to places', () => {
+  for (const [id, p] of Object.entries(mapData.places)) {
+    assert.match(p.source, /^(wikidata:Q\d+|osm:(node|way|relation)\/\d+)$/, id);
+    assert.ok(p.lat > 23.0 && p.lat < 23.4 && p.lon > 75.6 && p.lon < 75.95, `${id} is near Ujjain`);
+    assert.ok(p.href.startsWith('/') && p.en && p.hi, id);
+  }
+  for (const [id, l] of Object.entries(mapData.lines)) assert.match(l.source, /^osm:(way|relation)\/\d+$/, id);
+  for (const [area, id] of Object.entries(mapData.areas)) assert.ok(mapData.places[id], `${area} → ${id}`);
+  for (const id of mapData.route) assert.ok(mapData.places[id], id);
+  assert.ok(mapData.credits.some((c) => /OpenStreetMap/.test(c.name)), 'OSM credit (ODbL) is required');
+});
+await test('map: every place is a link with its name; credits shown; works as plain SVG', () => {
+  const html = ujjainMap({ data: { ujjainMap: mapData } }, { mode: 'route' });
+  for (const p of Object.values(mapData.places)) assert.ok(html.includes(`href="${p.href}"`) && html.includes(`<title>${p.en}</title>`), p.en);
+  assert.ok(html.includes('openstreetmap.org/copyright') && html.includes('wikidata.org'));
+  assert.equal((html.match(/class="umap__arc"/g) ?? []).length, mapData.route.length - 1);
+  assert.ok(!/<script/.test(html));
+});
+await test('map: "you are here" on area pages; unknown focus falls back to the areas view; Hindi labels', () => {
+  const d = { data: { ujjainMap: mapData } };
+  assert.ok(ujjainMap(d, { focus: 'near-ram-ghat' }).includes('You are here: <strong>Ram Ghat</strong>'));
+  const unknown = ujjainMap(d, { focus: 'not-a-place' });
+  assert.ok(unknown.includes('umap--areas') && !unknown.includes('is-focus'));
+  const hi = ujjainMap(d, { focus: 'mahakaleshwar', lang: 'hi' });
+  assert.ok(hi.includes('lang="hi"') && hi.includes('महाकालेश्वर') && hi.includes('आप यहाँ हैं'));
+  assert.equal(ujjainMap({ data: {} }, {}), '', 'no data → no map');
+});
+
 // ---------------------------------------------------------------- integration
 if (!process.argv.includes('--unit')) {
   console.log('\nIntegration tests — real builds in a throwaway copy');

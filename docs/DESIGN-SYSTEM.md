@@ -111,6 +111,7 @@ Mobile-first. Two breakpoints, plus the navigation switch:
 | Badges & chips | `.badge--sample`, `.badge--featured`, `.badge--soft`, `.chip` | |
 | Notice | `.notice` | Gold-tint informational note |
 | Photo credit | `photoCredit()` | On-image attribution linked to `/photo-credits/` |
+| Ujjain map (3D look) | `components/ujjain-map.mjs` + `_map.css`; data in `data/ujjain-map.json` | Inline SVG drawn at build time: tilted map card with thickness, pins standing up, gold arcs joining the one-day route. `focus` = "you are here" pin, `mode="route"` (numbered stops) or `"areas"`; `lang="hi"`. Every dot is a link. No library, no tiles, works without JS; arcs animate only without reduced motion. Positions only from sourced data (Wikidata/OSM ids); credits shown under the map |
 | Footer | `components/footer.mjs` | Category/area/company/legal links and an affiliate disclosure statement |
 
 **Icons:** an original 24 px line set (1.6 px stroke, round caps), shipped as one inline SVG sprite. Brand mark: an original temple spire over ghat steps, in gold on a teal tile.

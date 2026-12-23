@@ -1,0 +1,101 @@
+/* ==========================================================================
+   Ujjain map (owner, 23 Dec 2026: Option A). A 3D-look map drawn as inline
+   SVG at build time by src/components/ujjain-map.mjs. No libraries, no map
+   tiles, works without JavaScript. Motion only without reduced motion.
+   ========================================================================== */
+.umap {
+  max-width: 56rem;
+  margin: var(--space-6) auto;
+}
+.umap__heading {
+  margin-bottom: var(--space-3);
+}
+.umap__stage {
+  overflow-x: clip;
+  border-radius: var(--radius-lg);
+  background: radial-gradient(ellipse 70% 60% at 50% 45%, var(--teal-50), transparent 75%);
+}
+.umap svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.umap__base { fill: var(--teal-800); }
+.umap__ground { fill: #fbf8f1; stroke: var(--sand-300); stroke-width: 1; }
+.umap__grid { fill: none; stroke: var(--teal-100); stroke-width: 0.8; }
+.umap__river { fill: none; stroke: #9cc3cc; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+.umap__river-shine { fill: none; stroke: #dcedf1; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.umap__road { fill: none; stroke: var(--gold-200); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.umap__line.is-focus .umap__road { stroke: var(--gold-500); stroke-width: 8; }
+.umap__line-label {
+  font: italic 600 16px var(--font-body);
+  fill: var(--teal-600);
+  paint-order: stroke;
+  stroke: #fbf8f1;
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.umap__shadow { fill: rgba(23, 46, 53, 0.24); }
+.umap__stem { stroke: var(--teal-700); stroke-width: 2; }
+.umap__head { fill: var(--teal-600); stroke: var(--white); stroke-width: 2.5; }
+.umap__pin.is-route .umap__head { fill: var(--teal-900); }
+.umap__pin.is-area .umap__head,
+.umap__pin.is-focus .umap__head { fill: var(--gold-500); stroke: var(--teal-900); }
+.umap__ring { fill: none; stroke: var(--gold-500); stroke-width: 3; }
+.umap__num { font: 700 13px var(--font-body); fill: var(--gold-500); pointer-events: none; }
+.umap__label {
+  font: 600 18px var(--font-body);
+  fill: var(--teal-900);
+  paint-order: stroke;
+  stroke: #fbf8f1;
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+.umap__label--minor { font-size: 14px; font-weight: 500; fill: var(--slate-500); }
+.umap__pin.is-focus .umap__label { font-size: 21px; font-weight: 700; }
+.umap__arc {
+  fill: none;
+  stroke: var(--gold-600);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.umap a { cursor: pointer; }
+.umap a:hover .umap__label,
+.umap a:focus-visible .umap__label { text-decoration: underline; }
+.umap a:focus { outline: none; }
+.umap a:focus-visible .umap__head { stroke: var(--gold-700); stroke-width: 5; }
+.umap a:focus-visible .umap__road { stroke: var(--gold-700); }
+.umap figcaption {
+  display: grid;
+  gap: var(--space-1);
+  margin-top: var(--space-3);
+  font-size: var(--step--1);
+  color: var(--color-text-muted);
+}
+.umap__caption strong { color: var(--color-text); }
+.umap__credit { font-size: 0.8125rem; }
+.umap__credit a { color: inherit; }
+/* On small phones, keep only the main labels; every dot stays tappable. */
+@media (max-width: 30em) {
+  .umap__label--minor { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .umap__arc {
+    stroke-dashoffset: 1;
+    animation: umap-draw 0.8s ease-out forwards;
+    animation-delay: calc(var(--i) * 0.4s + 0.3s);
+  }
+  .umap__ring {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: umap-pulse 2.4s ease-out infinite;
+  }
+}
+@keyframes umap-draw { to { stroke-dashoffset: 0; } }
+@keyframes umap-pulse {
+  0% { transform: scale(0.7); opacity: 0.9; }
+  100% { transform: scale(1.7); opacity: 0; }
+}

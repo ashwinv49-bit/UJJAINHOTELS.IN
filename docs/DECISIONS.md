@@ -154,6 +154,24 @@ Connected (checked 23 Nov 2026). It shows 0 searches so far, as expected while t
 - **Note:** both sites now share these links, so EarnKaro can't tell which site a booking came from.
 - **Later (your to-do):** make links for this site in EarnKaro, such as an Ujjain MakeMyTrip link and area links where EarnKaro allows them. Send them and I'll swap them in.
 
+### 29. Ujjain map with connecting dots (Option A): ✅ chosen by you (23 Dec 2026, "1a 2 also")
+- **What:** our own 3D-look map of Ujjain, drawn as SVG when the site is built (`components/ujjain-map.mjs`, data in `data/ujjain-map.json`). It has a tilted map card, pins that stand up, and gold arcs joining the dots of the one-day route.
+- **Where:**
+  - homepage ("Ujjain at a glance");
+  - each area page, showing "You are here";
+  - the places, where-to-stay and Mahakal guides (English and Hindi);
+  - the Simhastha pages (English and Hindi).
+- **Rules:**
+  - positions only from Wikidata (CC0) or OpenStreetMap, each with its id, never guessed;
+  - credits under every map;
+  - every dot is a link;
+  - no library or map tiles, works without JavaScript, and motion only for visitors who allow it.
+- **Network:** you allowed Wikidata, OpenStreetMap (Overpass) and OpenStreetMap search (Nominatim) in this project's environment (23 Dec 2026). Overpass never connected from here; the data came from Wikidata item pages and Nominatim.
+- **On the map (13 places):** Mahakaleshwar, Mahakal Lok, Bade Ganesh, Chaubis Khamba, Ram Ghat, Kal Bhairav, Siddhavat, Chintaman Ganesh, Vedh Shala, Ujjain Junction, Freeganj, Nanakheda bus stand, and a point on Dewas Road. The Shipra river line also comes from OpenStreetMap.
+- **Not on the map yet:** Harsiddhi, Mangalnath, Sandipani Ashram, Gadkalika, ISKCON and Bhartrihari Caves. Neither source has a position for them, so the numbered route is 1 Mahakaleshwar → 2 Ram Ghat → 3 Kal Bhairav for now.
+- **Your check:** on the preview, tap through the map. Tell me if any dot looks in the wrong place; you know Ujjain best.
+- **Option B (real 3D map with MapLibre + OpenFreeMap):** not now; possible later.
+
 ### 24. Simhastha 2028 as the main future focus: ✅ decided by you (15 Dec 2026)
 - **Why:** "it will be main in future". Simhastha is held once every 12 years, and demand for rooms will peak in 2028.
 - **Built:** a dedicated page `/simhastha-2028/` (in the menu and on the homepage), plus guides for places to visit, how to reach Ujjain, and Ujjain + Omkareshwar.
