@@ -1,6 +1,7 @@
 import { esc, icon } from './_lib.mjs';
 import { listingCard } from './featured-hotels.mjs';
 import { partnerBlock } from './partner-links.mjs';
+import ujjainMap from './ujjain-map.mjs';
 
 /**
  * Collection page body (/hotels/, categories, areas).
@@ -27,8 +28,12 @@ export default function hotelDirectory({ page, data }) {
   </div>
 </section>`;
 
+  // Area pages show where the area is on the Ujjain map (owner, 23 Dec 2026). Some areas are set up as
+  // categories (near Mahakal Temple, near the railway station), so match on the map's area list, not the kind.
+  const map = data.ujjainMap?.areas?.[c.slug] ? ujjainMap({ data }, { focus: c.slug }) : '';
   const partners = `<section class="section partner-section">
   <div class="container container--narrow">
+    ${map}
     ${partnerBlock(c.partnerLinks ?? [], c)}
     <p class="guide-link"><a class="link-arrow" href="/guides/where-to-stay-in-ujjain/">Not sure which area? Read our where-to-stay guide ${icon('arrow-right')}</a></p>
     <p class="guide-link guide-link--puja"><a class="link-arrow" href="/puja/">Coming for a puja? Ask a local pandit ${icon('arrow-right')}</a></p>

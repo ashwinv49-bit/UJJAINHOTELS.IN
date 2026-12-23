@@ -30,7 +30,7 @@ const STAY_LINKS_HI = [
 
 // Props (optional): heading="…" intro="…" — guides reuse the block with their own wording.
 //                   lang="hi" — Hindi link labels, plus a note that the linked pages are in English.
-export default function stayBlock({ data }, props = {}) {
+export default function stayBlock({ data, site }, props = {}) {
   const links = partnerLinksFor('all', data);
   const hi = props.lang === 'hi';
   const list = STAY_LINKS.map(([href, label], i) => [href, hi ? STAY_LINKS_HI[i] : label]).map(
@@ -41,6 +41,6 @@ export default function stayBlock({ data }, props = {}) {
   <p>${esc(props.intro || 'Choose the area that suits your plans, then check hotels on trusted booking sites.')}</p>
   <ul class="stay-block__links" role="list">${list}</ul>
   ${hi ? '<p class="stay-block__note">ये पेज अभी अंग्रेज़ी में हैं।</p>' : ''}
-  ${links.length ? partnerBlock(links, { kind: 'all' }) : ''}
+  ${links.length ? partnerBlock(links, { kind: 'all', ...(hi ? { lang: site.lang } : {}) }) : ''}
 </section>`;
 }

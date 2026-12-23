@@ -308,6 +308,13 @@
 .partner-item {
   display: grid;
   gap: var(--space-1);
+  min-width: 0;
+}
+/* Buttons don't wrap by default; on phones "Check prices on MakeMyTrip" + the "Partner link" label must. */
+.partner-item .btn {
+  flex-wrap: wrap;
+  white-space: normal;
+  text-align: center;
 }
 .partner-item__scope {
   font-size: 0.8125rem;

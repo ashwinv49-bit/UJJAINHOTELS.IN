@@ -126,8 +126,8 @@ await test('disabled partner is not shown', () => assert.ok(H.affiliateProblem({
 await test('http link is not shown', () => assert.ok(H.affiliateProblem({ partner: 'agoda', url: 'http://www.agoda.com/x' }, enabledAffiliates)));
 await test('wrong host is not shown', () => assert.ok(H.affiliateProblem({ partner: 'agoda', url: 'https://evil.example/agoda' }, enabledAffiliates)));
 await test('valid enabled link is shown', () => assert.equal(H.affiliateProblem({ partner: 'agoda', url: 'https://www.agoda.com/x' }, enabledAffiliates), null));
-await test('all partners are disabled in the real data/affiliates.json', () =>
-  assert.ok(Object.values(realAffiliates.partners).every((p) => p.enabled === false)));
+await test('real data/affiliates.json: only Booking.com and MakeMyTrip are enabled (owner, 18 Dec 2026)', () =>
+  assert.deepEqual(Object.entries(realAffiliates.partners).filter(([, p]) => p.enabled !== false).map(([k]) => k), ['bookingcom', 'makemytrip']));
 
 console.log('\nUnit tests — contact and directions links');
 await test('tel link', () => assert.equal(H.telHref('+916000000000'), 'tel:+916000000000'));
@@ -232,9 +232,24 @@ const partnersOn = (...keys) => ({
 });
 const plData = (affiliates, r = research) => ({ affiliateAreas: r, affiliates });
 
-await test('real data: no partner link is shown while nothing is tracked (all partners off)', () => {
-  for (const slug of ['all', ...Object.keys(realResearch.areas), 'budget', 'family', 'premium'])
-    assert.deepEqual(PL.partnerLinksFor(slug, { affiliateAreas: realResearch, affiliates: realAffiliates }), [], slug);
+await test('real data (owner, 18 Dec 2026): every hotel page shows Booking.com then MakeMyTrip, via the EarnKaro city links only', () => {
+  for (const slug of ['all', ...Object.keys(realResearch.areas), 'budget', 'family', 'premium']) {
+    const links = PL.partnerLinksFor(slug, { affiliateAreas: realResearch, affiliates: realAffiliates });
+    assert.deepEqual(links.map((l) => [l.partner, l.scope]), [['bookingcom', 'city'], ['makemytrip', 'city']], slug);
+    for (const l of links) assert.equal(new URL(l.url).hostname, 'bitli.in', slug);
+    assert.deepEqual(links.map((l) => l.landing), [null, 'home'], `${slug}: MakeMyTrip link opens the home page`);
+  }
+  for (const p of ['agoda', 'goibibo', 'oyo', 'expedia', 'airbnb']) assert.equal(realAffiliates.partners[p].enabled, false, p);
+});
+await test('partner block: a home-page link says so; lang is set when asked (Hindi pages)', () => {
+  const links = PL.partnerLinksFor('near-ram-ghat', { affiliateAreas: realResearch, affiliates: realAffiliates });
+  const html = partnerBlock(links, { searchLabel: 'Near Ram Ghat', lang: 'en-IN' });
+  assert.ok(html.includes('Opens the MakeMyTrip home page: search “Ujjain”'));
+  assert.ok(html.includes('Check prices on Booking.com') && html.includes('All Ujjain stays'));
+  assert.ok(html.includes('data-partner-block lang="en-IN"'));
+  assert.equal((html.match(/rel="sponsored nofollow noopener"/g) ?? []).length, 2);
+  assert.equal((html.match(/Partner link</g) ?? []).length, 2);
+  assert.ok(!partnerBlock(links, {}).includes(' lang='));
 });
 await test('real data: every researched link has an (empty) trackedUrl slot', () => {
   const links = [
@@ -327,13 +342,52 @@ await test('enquiry messages never ask for birth details or promise results', ()
 console.log('\nUnit tests — puja pages send visitors to hotels');
 const stayBlock = (await import(pathToFileURL(path.join(ROOT, 'src/components/stay-block.mjs')).href)).default;
 await test('stay block: hotel page links always; no partner button without a tracked link', () => {
-  const html = stayBlock({ data: { affiliateAreas: realResearch, affiliates: realAffiliates } });
+  const html = stayBlock({ data: plData(partnersOn()), site: { lang: 'en-IN' } });
   assert.ok(html.includes('href="/guides/where-to-stay-in-ujjain/"') && html.includes('href="/hotels/near-mahakal-temple/"'));
   assert.ok(!html.includes('rel="sponsored') && !html.includes('coming soon'));
+});
+await test('stay block, real data: labelled Booking.com and MakeMyTrip buttons; marked English on Hindi pages', () => {
+  const ctx = { data: { affiliateAreas: realResearch, affiliates: realAffiliates }, site: { lang: 'en-IN' } };
+  const html = stayBlock(ctx);
+  assert.ok(html.includes('Check prices on Booking.com') && html.includes('Check prices on MakeMyTrip'));
+  assert.equal((html.match(/rel="sponsored nofollow noopener"/g) ?? []).length, 2);
+  assert.ok(html.includes('/affiliate-disclosure/') && !html.includes('coming soon') && !html.includes(' lang='));
+  assert.ok(stayBlock(ctx, { lang: 'hi' }).includes('data-partner-block lang="en-IN"'));
 });
 await test('stay block: shows city-level partner buttons once a partner is tracked and enabled', () => {
   const html = stayBlock({ data: plData(partnersOn('agoda')) });
   assert.ok(html.includes('Check prices on Agoda') && html.includes('rel="sponsored nofollow noopener"'));
+});
+
+console.log('\nUnit tests — Ujjain map (owner, 23 Dec 2026)');
+const ujjainMap = (await import(pathToFileURL(path.join(ROOT, 'src/components/ujjain-map.mjs')).href)).default;
+const mapData = await read('data/ujjain-map.json');
+await test('map data: every place and line has a Wikidata/OSM source and a real position; area pages map to places', () => {
+  for (const [id, p] of Object.entries(mapData.places)) {
+    assert.match(p.source, /^(wikidata:Q\d+|osm:(node|way|relation)\/\d+)$/, id);
+    assert.ok(p.lat > 23.0 && p.lat < 23.4 && p.lon > 75.6 && p.lon < 75.95, `${id} is near Ujjain`);
+    assert.ok(p.href.startsWith('/') && p.en && p.hi, id);
+  }
+  for (const [id, l] of Object.entries(mapData.lines)) assert.match(l.source, /^osm:(way|relation)\/\d+$/, id);
+  for (const [area, id] of Object.entries(mapData.areas)) assert.ok(mapData.places[id], `${area} → ${id}`);
+  for (const id of mapData.route) assert.ok(mapData.places[id], id);
+  assert.ok(mapData.credits.some((c) => /OpenStreetMap/.test(c.name)), 'OSM credit (ODbL) is required');
+});
+await test('map: every place is a link with its name; credits shown; works as plain SVG', () => {
+  const html = ujjainMap({ data: { ujjainMap: mapData } }, { mode: 'route' });
+  for (const p of Object.values(mapData.places)) assert.ok(html.includes(`href="${p.href}"`) && html.includes(`<title>${p.en}</title>`), p.en);
+  assert.ok(html.includes('openstreetmap.org/copyright') && html.includes('wikidata.org'));
+  assert.equal((html.match(/class="umap__arc"/g) ?? []).length, mapData.route.length - 1);
+  assert.ok(!/<script/.test(html));
+});
+await test('map: "you are here" on area pages; unknown focus falls back to the areas view; Hindi labels', () => {
+  const d = { data: { ujjainMap: mapData } };
+  assert.ok(ujjainMap(d, { focus: 'near-ram-ghat' }).includes('You are here: <strong>Ram Ghat</strong>'));
+  const unknown = ujjainMap(d, { focus: 'not-a-place' });
+  assert.ok(unknown.includes('umap--areas') && !unknown.includes('is-focus'));
+  const hi = ujjainMap(d, { focus: 'mahakaleshwar', lang: 'hi' });
+  assert.ok(hi.includes('lang="hi"') && hi.includes('महाकालेश्वर') && hi.includes('आप यहाँ हैं'));
+  assert.equal(ujjainMap({ data: {} }, {}), '', 'no data → no map');
 });
 
 // ---------------------------------------------------------------- integration
@@ -375,9 +429,10 @@ if (!process.argv.includes('--unit')) {
       assert.equal(r.status, 0, r.stderr || r.stdout);
       assert.ok(!existsSync(path.join(base, 'dist/hotels/placeholder-hotel-a')));
       const budget = await html(base, 'hotels/budget/index.html');
-      // Affiliate-only phase: empty collections show the partner block ("coming soon" until links are tracked).
-      assert.ok(budget.includes('Booking partner links are coming soon') && budget.includes('noindex'));
-      assert.ok(!budget.includes('rel="sponsored'), 'no partner button without a tracked link');
+      // Affiliate-only phase: empty collections show the partner block (owner's EarnKaro links from 18 Dec 2026) and stay noindex.
+      assert.ok(budget.includes('data-partner-block') && budget.includes('noindex'));
+      assert.ok(!budget.includes('Booking partner links are coming soon'));
+      assert.equal((budget.match(/rel="sponsored nofollow noopener"/g) ?? []).length, 2, 'Booking.com + MakeMyTrip buttons');
       const sitemap = await html(base, 'sitemap.xml');
       assert.ok(!sitemap.includes('/hotels/'));
       assert.ok((await readFile(path.join(base, 'dist/_redirects'), 'utf8')).includes('/hotels/luxury/   /hotels/premium/   301'));

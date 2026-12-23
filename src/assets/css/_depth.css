@@ -1,0 +1,189 @@
+/* ==========================================================================
+   3D design layer (owner, 23 Dec 2026: "3D design of graphics and all of the
+   site", option "3D feel, fast"). Depth from light, shade and layered edges;
+   motion only when the visitor allows it, hover tilt only with a mouse.
+   No libraries, no WebGL. Loaded last so it refines the base components.
+   ========================================================================== */
+:root {
+  --edge-sand: #e2d9c6;            /* card "slab" edge */
+  --depth-card: 0 1px 0 rgb(255 255 255 / 0.9) inset, 0 4px 0 -1px var(--edge-sand), 0 20px 32px -24px rgb(15 32 37 / 0.45);
+  --depth-card-hover: 0 1px 0 rgb(255 255 255 / 0.9) inset, 0 7px 0 -2px var(--edge-sand), 0 30px 44px -24px rgb(15 32 37 / 0.5);
+}
+
+/* ---- Buttons: a raised pill with a pressed state ----------------------- */
+.btn {
+  --btn-edge: rgb(15 32 37 / 0.35);
+  background-image: linear-gradient(180deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0) 60%);
+  box-shadow: 0 3px 0 var(--btn-edge), 0 10px 18px -12px rgb(15 32 37 / 0.55);
+}
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 var(--btn-edge), 0 16px 24px -12px rgb(15 32 37 / 0.55);
+}
+.btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 0 0 var(--btn-edge), 0 4px 8px -6px rgb(15 32 37 / 0.5);
+}
+.btn--primary { --btn-edge: var(--gold-700); }
+.btn--dark { --btn-edge: var(--teal-950); }
+.btn--ghost { --btn-edge: var(--teal-900); }
+.btn--ghost-light { --btn-edge: rgb(247 245 240 / 0.55); }
+.btn--whatsapp { --btn-edge: #0a4429; }
+
+/* ---- Cards: slabs with a visible edge; they lift (and tilt with a mouse) */
+.card {
+  box-shadow: var(--depth-card);
+}
+.card--interactive:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--depth-card-hover);
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .card--interactive {
+    transition: transform 260ms var(--ease), box-shadow 260ms var(--ease), border-color var(--duration) var(--ease);
+  }
+  .card--interactive:hover {
+    transform: perspective(900px) rotateX(4deg) translateY(-6px);
+  }
+}
+.area-card { box-shadow: 0 6px 0 -1px var(--teal-950), 0 24px 40px -24px rgb(15 32 37 / 0.7); }
+
+/* ---- Icons sit on raised 3D tiles -------------------------------------- */
+.category-card__icon {
+  background: radial-gradient(circle at 32% 26%, var(--white) 0, var(--gold-100) 44%, var(--gold-200) 100%);
+  box-shadow: inset 0 -4px 0 rgb(140 100 32 / 0.22), inset 0 2px 0 rgb(255 255 255 / 0.85), 0 8px 14px -8px rgb(140 100 32 / 0.75);
+}
+.area-tile__icon {
+  background: linear-gradient(150deg, var(--teal-600), var(--teal-950));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2), 0 4px 0 #0b181c, 0 12px 18px -10px rgb(15 32 37 / 0.6);
+}
+.trust-strip__item .icon {
+  box-sizing: content-box;
+  width: 1.25rem;
+  height: 1.25rem;
+  padding: 0.45rem;
+  border-radius: 12px;
+  background: linear-gradient(150deg, var(--white), var(--gold-100));
+  box-shadow: inset 0 -3px 0 var(--gold-200), 0 6px 12px -8px rgb(140 100 32 / 0.75);
+}
+.why-item__icon {
+  box-sizing: content-box;
+  width: 1.6rem;
+  height: 1.6rem;
+  padding: 0.65rem;
+  border-radius: 14px;
+  color: var(--teal-900);
+  background: linear-gradient(150deg, #e7c487, var(--gold-500) 45%, var(--gold-600));
+  box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.4), 0 5px 0 #5c4212, 0 16px 24px -12px rgb(0 0 0 / 0.65);
+}
+
+/* ---- Guide card art: a 3D floor grid running into the distance --------- */
+.placeholder-art::after {
+  content: "";
+  position: absolute;
+  left: -30%;
+  right: -30%;
+  bottom: -8%;
+  height: 72%;
+  background-image:
+    linear-gradient(rgb(213 164 90 / 0.4) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(213 164 90 / 0.4) 1px, transparent 1px);
+  background-size: 34px 34px;
+  transform: perspective(220px) rotateX(64deg);
+  transform-origin: 50% 100%;
+  -webkit-mask-image: linear-gradient(to top, #000 25%, transparent 95%);
+  mask-image: linear-gradient(to top, #000 25%, transparent 95%);
+  pointer-events: none;
+}
+.placeholder-art__label {
+  z-index: 1;
+}
+.placeholder-art__label .icon {
+  box-sizing: content-box;
+  padding: 0.7rem;
+  border-radius: 16px;
+  color: var(--gold-500);
+  background: linear-gradient(150deg, var(--teal-600), var(--teal-950));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.22), 0 5px 0 #0b181c, 0 18px 26px -12px rgb(0 0 0 / 0.7);
+}
+
+/* ---- Bands and panels: raised, with an edge ---------------------------- */
+.cta-band {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9), 0 6px 0 -1px var(--gold-200), 0 26px 44px -30px rgb(140 100 32 / 0.65);
+}
+.partner-block {
+  box-shadow: var(--depth-card);
+}
+.search-panel {
+  box-shadow: 0 0 0 3px var(--gold-200), 0 0 0 5px var(--gold-700), 0 8px 0 3px rgb(15 32 37 / 0.45), 0 34px 60px -24px rgb(0 0 0 / 0.65);
+}
+
+/* ---- Phones: give the 3D art its own band above the headline ------------
+   (on narrow screens the full scene fits in ~210px; otherwise the search panel hides it) */
+@media (max-width: 719px) {
+  .hero__media--3d {
+    inset: 0 0 auto 0;
+    height: 210px;
+  }
+  .hero:has(.hero__media--3d)::before {
+    background: linear-gradient(180deg, rgb(15 32 37 / 0) 0, rgb(15 32 37 / 0) 165px, rgb(15 32 37 / 0.9) 222px, rgb(15 32 37 / 0.96) 100%);
+  }
+  .hero:has(.hero__media--3d) .hero__inner {
+    padding-top: 196px;
+  }
+}
+
+/* ---- Homepage art: depth as you scroll (camera moves through the scene) - */
+@media (prefers-reduced-motion: no-preference) {
+  .h3d-diya {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: h3d-bob 4.5s ease-in-out infinite;
+  }
+  .h3d-diya--1 { animation-delay: -1.2s; }
+  .h3d-diya--2 { animation-delay: -2.1s; }
+  .h3d-diya--3 { animation-delay: -3.3s; }
+  .h3d-diya--4 { animation-delay: -0.6s; }
+  .h3d-flag {
+    transform-box: fill-box;
+    transform-origin: 0 50%;
+    animation: h3d-flag 3.2s ease-in-out infinite;
+  }
+}
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__media--3d svg {
+      transform-origin: 72% 60%;
+      animation: h3d-depth linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 90vh;
+    }
+  }
+}
+@keyframes h3d-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+@keyframes h3d-flag {
+  0%, 100% { transform: skewY(0deg) scaleX(1); }
+  50% { transform: skewY(-6deg) scaleX(0.9); }
+}
+@keyframes h3d-depth {
+  to { transform: translateY(10%) scale(1.12); }
+}
+
+/* ---- Page to page: the new page opens in a circle from the tapped map dot
+   (Chrome/Edge 126+, Safari 18.2+; other browsers just navigate). -------- */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+html.vt-from-dot::view-transition-old(root) {
+  animation: none;
+}
+html.vt-from-dot::view-transition-new(root) {
+  animation: vt-reveal 0.65s var(--ease) both;
+}
+@keyframes vt-reveal {
+  from { clip-path: circle(0 at var(--vt-x, 50%) var(--vt-y, 50%)); }
+  to { clip-path: circle(150vmax at var(--vt-x, 50%) var(--vt-y, 50%)); }
+}
