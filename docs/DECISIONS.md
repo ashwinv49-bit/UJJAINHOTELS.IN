@@ -189,5 +189,11 @@ Connected (checked 23 Nov 2026). It shows 0 searches so far, as expected while t
 - **Rule (updated 15 Dec 2026, your choice "Add as expected"):** no official government notice of the 2028 dates yet. The page shows the dates **reported in the news** (27 March–27 May 2028; Shahi Snan 9 April, 23 April, 8 May), always labelled **"Expected dates, not yet official"**, with the news reports cited. No Event structured data for these dates. `scripts/qa.mjs` allows the two news sites only on this page, and only while the label is shown. When the MP government publishes the official schedule, replace the news citations with it and remove the label.
 - **Fact list:** `docs/GUIDES-2-FACT-CHECK.md` (lines 1–59 approved; lines 60–63 for the expected dates).
 
-### 22. Digital PDF products: decision pending
+### 22. Digital PDF products: ✅ platform chosen (25 Dec 2026)
+- **Product:** "Mahakal Darshan & Bhasma Aarti Planner", 14 pages, English + Hindi (Edition 1, December 2026).
+- **Platform:** Instamojo digital product. The buyer pays, then downloads the PDF straight away (link on screen and by email). The fee is 5% + ₹3 + GST per sale.
+- **Suggested price:** ₹149, with no fake "discount" price.
+- **Extras:** a preview video and a cover image have been made.
+- **Your to-do:** create the Instamojo product and send the link. Then I add a labelled "Get the PDF guide" button to the Mahakal guide pages (EN/HI), after a preview and your "go".
+- **Earlier notes (25 Nov):**
 Research summary is in the plan of 25 Nov (also `docs/AFFILIATE-LINKS.md` §6). **Recommended first product:** a "Mahakal darshan & Bhasma Aarti planner" built only from official sources and checked by you, sold through a hosted checkout (Topmate or Instamojo; we never process payments ourselves). **You decide:** product, platform and price. **Plan (18 Dec 2026):** `docs/PDF-GUIDE-PLAN.md`.
