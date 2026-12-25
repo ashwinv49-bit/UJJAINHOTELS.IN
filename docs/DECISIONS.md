@@ -194,6 +194,8 @@ Connected (checked 23 Nov 2026). It shows 0 searches so far, as expected while t
 - **Platform:** Instamojo digital product. The buyer pays, then downloads the PDF straight away (link on screen and by email). The fee is 5% + ₹3 + GST per sale.
 - **Suggested price:** ₹149, with no fake "discount" price.
 - **Extras:** a preview video and a cover image have been made.
-- **Your to-do:** create the Instamojo product and send the link. Then I add a labelled "Get the PDF guide" button to the Mahakal guide pages (EN/HI), after a preview and your "go".
+- **Product created (25 Dec 2026, by Claude via the Instamojo API at the owner's request):** https://www.instamojo.com/autobizzsolutions/mahakal-darshan-bhasma-aarti-planner-pdf-eng/ (short link https://imojo.in/4cb9ljc). One combined PDF (English + Hindi, 30 pages), ₹149, with cover image, description, "not the temple" note and photo credit.
+- **Open:** the buy button shows "Unavailable" until Instamojo switches on payments for the account (owner to check in the app). Then add a labelled "Get the PDF guide" button to the Mahakal guide pages (EN/HI), after a preview and the owner's "go".
+- **Security:** the API Auth Token is stored in this project's cloud environment (network secret for www.instamojo.com). The owner should reset the Instamojo keys, because they were shown in a screenshot.
 - **Earlier notes (25 Nov):**
 Research summary is in the plan of 25 Nov (also `docs/AFFILIATE-LINKS.md` §6). **Recommended first product:** a "Mahakal darshan & Bhasma Aarti planner" built only from official sources and checked by you, sold through a hosted checkout (Topmate or Instamojo; we never process payments ourselves). **You decide:** product, platform and price. **Plan (18 Dec 2026):** `docs/PDF-GUIDE-PLAN.md`.
