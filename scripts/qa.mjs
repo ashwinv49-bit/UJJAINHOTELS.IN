@@ -39,6 +39,8 @@ const pendingAnchors = [];
 const external = new Set();
 // Attribution links under the Ujjain map (Wikidata CC0, OpenStreetMap ODbL).
 const MAP_CREDIT_HOSTS = new Set(['www.wikidata.org', 'www.openstreetmap.org']);
+// Hosted checkout for our own paid PDF guides (data/products.json). Never a payment form on our site.
+const OWN_PRODUCT_HOSTS = new Set(['www.instamojo.com']);
 // Travel guides may only link out to official sources or to labelled partner (sponsored) links.
 const OFFICIAL_SOURCES = new Set([
   'shrimahakaleshwar.com',
@@ -175,7 +177,15 @@ for (const file of htmlFiles) {
         err(`links to a news report but the page does not label the dates "Expected dates, not yet official" (Hindi: "अपेक्षित तिथियाँ, अभी आधिकारिक नहीं"): ${a[1]}`);
       // Map credits under the Ujjain map (data/ujjain-map.json → credits) are attribution, required by the data licences.
       const mapCredit = MAP_CREDIT_HOSTS.has(host);
-      if (!own && !OFFICIAL_SOURCES.has(host) && !sponsored && !news && !mapCredit) err(`guide links to a non-official, non-partner site: ${a[1]}`);
+      // Our own paid PDF guide (owner, 25 Dec 2026), sold on a hosted checkout: only from the labelled card,
+      // which must say it is paid, show the price and say we are not the temple.
+      const ownProduct = OWN_PRODUCT_HOSTS.has(host) && /\bdata-own-product\b/.test(a[0]);
+      if (ownProduct) {
+        const text = visibleText(html);
+        if (!/Our paid PDF guide · ₹\d+|हमारी पेड PDF गाइड · ₹\d+/.test(text)) err(`own-product link without the "paid PDF guide · ₹price" label: ${a[1]}`);
+        if (!/not the temple|मंदिर की नहीं/.test(text)) err(`own-product link without the "not the temple" notice: ${a[1]}`);
+      }
+      if (!own && !OFFICIAL_SOURCES.has(host) && !sponsored && !news && !mapCredit && !ownProduct) err(`guide links to a non-official, non-partner site: ${a[1]}`);
     }
   }
 }

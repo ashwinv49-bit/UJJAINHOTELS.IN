@@ -390,6 +390,26 @@ await test('map: "you are here" on area pages; unknown focus falls back to the a
   assert.equal(ujjainMap({ data: {} }, {}), '', 'no data → no map');
 });
 
+console.log('\nUnit tests — paid PDF guide card (owner, 25 Dec 2026)');
+const pdfGuide = (await import(pathToFileURL(path.join(ROOT, 'src/components/pdf-guide.mjs')).href)).default;
+const products = await read('data/products.json');
+await test('PDF guide: labelled paid with the price, links only to the hosted checkout, says "not the temple"', () => {
+  const p = products.mahakalPlanner;
+  assert.equal(new URL(p.url).hostname, 'www.instamojo.com');
+  const html = pdfGuide({ data: { products } });
+  assert.ok(html.includes(`Our paid PDF guide · ₹${p.priceInr}`) && html.includes(`Get the PDF guide · ₹${p.priceInr}`));
+  assert.ok(html.includes(`href="${p.url}" rel="noopener" target="_blank" data-own-product`));
+  assert.ok(html.includes('not the temple') && html.includes('does not include any darshan or aarti pass'));
+  assert.ok(!/<form|<input|<script/.test(html), 'no payment form on our site');
+  const hi = pdfGuide({ data: { products } }, { lang: 'hi' });
+  assert.ok(hi.includes(`हमारी पेड PDF गाइड · ₹${p.priceInr}`) && hi.includes('मंदिर की नहीं'));
+});
+await test('PDF guide: hidden when disabled or missing', () => {
+  const off = { products: { mahakalPlanner: { ...products.mahakalPlanner, enabled: false } } };
+  assert.equal(pdfGuide({ data: off }), '');
+  assert.equal(pdfGuide({ data: {} }), '');
+});
+
 // ---------------------------------------------------------------- integration
 if (!process.argv.includes('--unit')) {
   console.log('\nIntegration tests — real builds in a throwaway copy');

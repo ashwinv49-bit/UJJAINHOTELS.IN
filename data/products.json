@@ -1,0 +1,11 @@
+{
+  "_note": "Our own paid PDF guides, sold and delivered by a hosted checkout (owner, 25 Dec 2026: Instamojo). The site never takes payments itself. Keep priceInr equal to the price set on Instamojo. Set enabled to false to hide the card everywhere.",
+  "mahakalPlanner": {
+    "enabled": true,
+    "platform": "Instamojo",
+    "url": "https://www.instamojo.com/autobizzsolutions/mahakal-darshan-bhasma-aarti-planner-pdf-eng/",
+    "priceInr": 149,
+    "pages": 30,
+    "edition": "Edition 1, December 2026"
+  }
+}
