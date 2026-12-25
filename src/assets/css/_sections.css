@@ -679,3 +679,92 @@ main:lang(hi) {
   align-items: center;
   font-weight: 600;
 }
+
+/* ---- Our paid PDF guide (owner, 25 Dec 2026) ------------------------------
+   A labelled card linking to the hosted checkout. The book is drawn in CSS
+   (no photo), tilted for the site's 3D feel; it never moves. */
+.pdf-guide {
+  display: grid;
+  gap: var(--space-5);
+  margin-block: var(--space-7);
+  padding: clamp(var(--space-5), 4vw, var(--space-7));
+  border: 1px solid var(--gold-200);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(160deg, var(--gold-100), var(--white) 60%);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.9) inset, 0 4px 0 -1px var(--gold-200), 0 20px 32px -24px rgb(140 100 32 / 0.5);
+}
+@media (min-width: 36em) {
+  .pdf-guide {
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+    align-items: center;
+  }
+}
+.pdf-guide__book {
+  justify-self: center;
+  width: 7.25rem;
+  perspective: 700px;
+}
+.pdf-guide__cover {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  aspect-ratio: 3 / 4;
+  padding: 0.7rem 0.6rem 0.6rem 0.85rem;
+  border-radius: 3px 8px 8px 3px;
+  background: linear-gradient(155deg, var(--teal-600), var(--teal-950));
+  color: var(--ivory);
+  transform: rotateY(-20deg) rotateX(4deg);
+  transform-origin: left center;
+  box-shadow: inset 5px 0 0 rgb(0 0 0 / 0.28), inset 7px 0 0 rgb(255 255 255 / 0.1), 6px 6px 0 -1px var(--ivory-200), 9px 9px 0 -2px var(--sand-300), 18px 24px 28px -14px rgb(15 32 37 / 0.6);
+}
+.pdf-guide__brand,
+.pdf-guide__tag {
+  font-size: 0.5rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--gold-500);
+}
+.pdf-guide__tag {
+  letter-spacing: 0.06em;
+  color: var(--color-text-on-dark-muted);
+}
+.pdf-guide__name {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  line-height: 1.15;
+  color: var(--white);
+}
+.pdf-guide__name em {
+  color: var(--gold-500);
+}
+.prose .pdf-guide > * + * {
+  margin-top: 0;
+}
+.pdf-guide__body > * + * {
+  margin-top: var(--space-3);
+}
+.pdf-guide__label {
+  font-size: var(--step--1);
+  font-weight: 700;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--gold-700);
+}
+.prose .pdf-guide__title {
+  margin-top: var(--space-2);
+  font-size: var(--step-1);
+}
+.pdf-guide__action .btn {
+  flex-wrap: wrap;
+  white-space: normal;
+  text-align: center;
+}
+.pdf-guide__fine {
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+/* Devanagari breaks apart with wide letter-spacing. */
+.pdf-guide__label:lang(hi) {
+  letter-spacing: 0.02em;
+}
